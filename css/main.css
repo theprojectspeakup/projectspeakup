@@ -1947,3 +1947,44 @@ button[aria-pressed="true"] {
     transform: none;
   }
 }
+/* V4.10 - Final brand compliance corrections */
+
+/* Official phrase typography */
+#main .phrase-box .phrase {
+  font: 700 28px/36px var(--head);
+}
+
+/* Official status icon dimensions */
+#main .tag.existing::before,
+#main .tag.proposed::before {
+  width: 24px;
+  height: 24px;
+}
+
+/* Preserve the scroll animation without extra hover effects */
+.logo-story-stage .logo-assembly,
+.logo-story-stage:hover .logo-assembly {
+  scale: 1;
+  transition: none;
+}
+
+/* Maintain readable footer hyperlinks */
+.footer a:not(.brand):hover {
+  color: var(--link);
+}
+
+/* Prevent long text from causing horizontal overflow */
+#main .card,
+#main .phrase-box,
+#main .contact-form {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Consistent keyboard navigation */
+.dropdown summary:focus-visible,
+.faq summary:focus-visible,
+.team-member-button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
