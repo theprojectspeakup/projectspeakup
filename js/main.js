@@ -170,3 +170,57 @@
     });
   });
 })();
+/* V3 - Replace text arrows with SVG icons */
+(() => {
+  const paths = {
+    '\u2197': 'M7 17 17 7 M7 7h10v10',
+    '\u2192': 'M5 12h14 M12 5l7 7-7 7',
+    '\u2193': 'M12 5v14 M5 12l7 7 7-7'
+  };
+
+  document.querySelectorAll(
+    'a, button, .arrow, .connector'
+  ).forEach(element => {
+    [...element.childNodes].forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+
+      const parts = node.textContent.split(
+        /([\u2197\u2192\u2193])/g
+      );
+
+      if (parts.length === 1) return;
+
+      const fragment = document.createDocumentFragment();
+
+      parts.forEach(part => {
+        if (!paths[part]) {
+          fragment.append(document.createTextNode(part));
+          return;
+        }
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '1.1em');
+        svg.setAttribute('height', '1.1em');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.8');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.verticalAlign = '-0.15em';
+        svg.style.flexShrink = '0';
+
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', paths[part]);
+
+        svg.append(path);
+        fragment.append(svg);
+      });
+
+      node.replaceWith(fragment);
+    });
+  });
+})();
