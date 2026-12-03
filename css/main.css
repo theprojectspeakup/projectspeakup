@@ -754,3 +754,162 @@ main .cta {
     padding: 24px;
   }
 }
+/* V4.3 - Official logo sizing and clear space */
+
+/* Full original logo */
+.header .brand {
+  flex: 0 0 200px;
+  width: 200px;
+}
+
+.header .brand img,
+.footer .brand img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Protect the logo's clear space */
+.header .nav {
+  min-height: 0;
+  padding-block: 24px;
+  gap: 28px;
+}
+
+.header .wrap,
+.footer .wrap {
+  width: min(1200px, calc(100% - 56px));
+}
+
+.header .navlinks {
+  gap: 16px;
+}
+
+/* Footer logo */
+.foot-grid {
+  gap: 32px;
+}
+
+.foot-grid .brand {
+  width: 200px;
+  max-width: 100%;
+  margin-bottom: 28px;
+}
+
+/* Keep logo artwork stationary on hover */
+.header a.brand:hover img,
+.footer a.brand:hover img,
+a.brand:focus-visible img {
+  transform: none;
+  filter: none;
+}
+
+/* Logo links remain visibly interactive */
+a.brand {
+  cursor: pointer;
+}
+
+a.brand:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 8px;
+}
+
+/* Allow space for the sticky navigation */
+html {
+  scroll-padding-top: 144px;
+}
+
+/* Switch to compact navigation before links crowd */
+@media (max-width: 1240px) {
+
+  .header .menu {
+    display: grid;
+  }
+
+  .header .tools {
+    margin-left: auto;
+  }
+
+  .header .tools > .btn {
+    display: none;
+  }
+
+  .header .navlinks {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    padding: 24px 28px;
+    max-height: 70dvh;
+    overflow: auto;
+    border-bottom: 1px solid var(--rule);
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .header .navlinks.open {
+    display: flex;
+  }
+
+  .header .navlinks > a,
+  .header .dropdown summary {
+    padding: 12px 0;
+    font-size: 16px;
+  }
+
+  .header .dropdown summary {
+    justify-content: space-between;
+  }
+
+  .header .drop-panel {
+    position: static;
+    background: transparent;
+    border: 0;
+    min-width: 0;
+    padding: 0 0 0 12px;
+  }
+
+  .header .mobile-partner {
+    display: block !important;
+  }
+}
+
+/* Approved speech-bubble logo on narrow screens */
+@media (max-width: 420px) {
+
+  .header .nav {
+    padding-block: 8px;
+    gap: 16px;
+  }
+
+  .header .brand {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    background-image:
+      url("../assets/brand/SpeakUp_GlobeSticker.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  [data-theme="dark"] .header .brand {
+    background-image:
+      url("../assets/brand/SpeakUp_GlobeSticker_OnDark.png");
+  }
+
+  .header .brand img {
+    display: none !important;
+  }
+
+  .header .tools {
+    gap: 8px;
+  }
+
+  html {
+    scroll-padding-top: 116px;
+  }
+}
