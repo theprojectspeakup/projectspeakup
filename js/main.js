@@ -8,9 +8,38 @@
 
   root.classList.add('js');
 
+  const icons = {
+    moon: '<path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>',
+
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',
+
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+
+  function setIcon(element, name) {
+    if (!element) return;
+
+    element.innerHTML = `
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        ${icons[name]}
+      </svg>
+    `;
+  }
+
   function syncTheme() {
     const dark = root.dataset.theme === 'dark';
-    theme.textContent = dark ? '☀' : '☾';
+    setIcon(theme, dark ? 'sun' : 'moon');
     theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     theme.setAttribute('aria-pressed', String(dark));
     document.querySelector('meta[name=theme-color]').content = dark ? '#1B1E4A' : '#F4F1EA';
@@ -29,6 +58,7 @@
   function setMenuOpen(open) {
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
+    setIcon(menu, open ? 'close' : 'menu');
     if (!open) dropdown.open = false;
   }
 
@@ -64,13 +94,14 @@
     if (nav.classList.contains('open') && !path.includes(navContainer)) setMenuOpen(false);
   });
 
+  setMenuOpen(false);
   navContainer.closest('.header').classList.add('nav-ready');
   theme.hidden = false;
   menu.hidden = false;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (!reduced && 'IntersectionObserver' in window) {
+  if (!motionPreference.matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(x => {
       if (x.isIntersecting) {
         x.target.classList.remove('wait');
@@ -86,26 +117,17 @@
     });
   }
 
-  const progress = document.querySelector('.progress-line');
-
-  function updateProgress() {
-    let max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
-  }
-
-  addEventListener('scroll', updateProgress, { passive: true });
-  addEventListener('resize', updateProgress);
-  updateProgress();
-
   const veil = document.querySelector('.transition-veil');
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
-    if (!a || reduced || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    if (!a || motionPreference.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
 
     let url = new URL(a.href, location.href);
 
-    if (url.origin !== location.origin || url.protocol !== location.protocol || !url.pathname.endsWith('.html') || url.pathname === location.pathname) return;
+    const home = new URL('./', location.href).pathname;
+    const isPage = url.pathname === home || url.pathname.endsWith('.html');
+    if (url.origin !== location.origin || !isPage || url.pathname === location.pathname) return;
 
     e.preventDefault();
     veil.classList.add('active');
@@ -198,60 +220,6 @@
         'Your email app should open with a draft. Review and send it there. If it does not open, email us directly.';
     });
     form.hidden = false;
-  });
-})();
-/* V3 - Replace text arrows with SVG icons */
-(() => {
-  const paths = {
-    '\u2197': 'M7 17 17 7 M7 7h10v10',
-    '\u2192': 'M5 12h14 M12 5l7 7-7 7',
-    '\u2193': 'M12 5v14 M5 12l7 7 7-7'
-  };
-
-  document.querySelectorAll(
-    'a, button, .arrow, .connector'
-  ).forEach(element => {
-    [...element.childNodes].forEach(node => {
-      if (node.nodeType !== Node.TEXT_NODE) return;
-
-      const parts = node.textContent.split(
-        /([\u2197\u2192\u2193])/g
-      );
-
-      if (parts.length === 1) return;
-
-      const fragment = document.createDocumentFragment();
-
-      parts.forEach(part => {
-        if (!paths[part]) {
-          fragment.append(document.createTextNode(part));
-          return;
-        }
-
-        const ns = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(ns, 'svg');
-
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('width', '1.1em');
-        svg.setAttribute('height', '1.1em');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '1.8');
-        svg.setAttribute('stroke-linecap', 'round');
-        svg.setAttribute('stroke-linejoin', 'round');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.style.verticalAlign = '-0.15em';
-        svg.style.flexShrink = '0';
-
-        const path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', paths[part]);
-
-        svg.append(path);
-        fragment.append(svg);
-      });
-
-      node.replaceWith(fragment);
-    });
   });
 })();
 /* V3 - Scroll-driven logo assembly */
@@ -551,249 +519,6 @@
   const grid = profiles[0].parentElement;
   grid.classList.add('speakup-team-grid');
 
-  const style = document.createElement('style');
-
-  style.textContent = `
-    main .speakup-team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 30px;
-    }
-
-    main .speakup-team-grid .profile {
-      padding: 0;
-      border: 0;
-      min-height: 0;
-      background: transparent;
-      grid-column: auto;
-    }
-
-    .team-member-button {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      text-align: left;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .team-portrait {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: var(--panel);
-      margin-bottom: 20px;
-    }
-
-    .team-portrait .portrait-initials {
-      font: 800 clamp(45px, 7vw, 85px) var(--head);
-      color: var(--ink);
-      transition: transform .5s ease;
-    }
-
-    .team-portrait img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%);
-      transition:
-        transform .65s cubic-bezier(.22, 1, .36, 1),
-        filter .5s ease;
-    }
-
-    .team-portrait::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 5px;
-      background: var(--red);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .45s ease;
-    }
-
-    .team-member-name {
-      font: 700 clamp(21px, 2.4vw, 30px)/1.15 var(--head);
-      letter-spacing: -.025em;
-      transition: color .25s ease;
-    }
-
-    .team-member-role {
-      color: var(--link);
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 9px;
-    }
-
-    .team-member-action {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .team-member-action svg {
-      transition: transform .3s ease;
-    }
-
-    .team-member-button:focus-visible
-    .team-portrait::after {
-      transform: scaleX(1);
-    }
-
-    .team-member-button:focus-visible
-    .team-portrait img {
-      filter: grayscale(0);
-    }
-
-    .team-spotlight {
-      width: min(850px, calc(100vw - 32px));
-      max-width: none;
-      max-height: 90dvh;
-      padding: 0;
-      border: 1px solid var(--rule);
-      background: var(--bg);
-      color: var(--ink);
-      overflow: auto;
-    }
-
-    .team-spotlight::backdrop {
-      background: rgba(18, 20, 47, .78);
-      backdrop-filter: blur(7px);
-    }
-
-    .team-spotlight[open] {
-      animation: spotlightIn .4s
-        cubic-bezier(.22, 1, .36, 1) both;
-    }
-
-    .team-spotlight-inner {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      position: relative;
-      border-top: 5px solid var(--red);
-    }
-
-    .team-spotlight-portrait {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 400px;
-      background: var(--panel);
-      overflow: hidden;
-    }
-
-    .team-spotlight-portrait span {
-      font: 800 80px var(--head);
-    }
-
-    .team-spotlight-portrait img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .team-spotlight-content {
-      padding: 65px 35px 40px;
-    }
-
-    .team-spotlight-role {
-      font-weight: 700;
-      color: var(--link);
-      margin-bottom: 15px;
-    }
-
-    .team-spotlight-content h2 {
-      font-size: clamp(32px, 4vw, 48px);
-      margin-bottom: 25px;
-    }
-
-    .team-spotlight-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 3;
-      background: var(--bg);
-    }
-
-    @keyframes spotlightIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(.98);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .team-member-button:hover .team-portrait img {
-        transform: scale(1.05);
-        filter: grayscale(0);
-      }
-
-      .team-member-button:hover .portrait-initials {
-        transform: scale(1.06);
-      }
-
-      .team-member-button:hover .team-portrait::after {
-        transform: scaleX(1);
-      }
-
-      .team-member-button:hover .team-member-name {
-        color: var(--link);
-      }
-
-      .team-member-button:hover .team-member-action svg {
-        transform: translate(4px, -4px);
-      }
-    }
-
-    @media (max-width: 700px) {
-      main .speakup-team-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 16px;
-      }
-
-      .team-spotlight-inner {
-        grid-template-columns: 1fr;
-      }
-
-      .team-spotlight-portrait {
-        min-height: 0;
-        aspect-ratio: 4 / 3;
-      }
-
-      .team-spotlight-content {
-        padding: 30px 24px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .team-member-button *,
-      .team-portrait::after,
-      .team-spotlight {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  `;
-
-  document.head.append(style);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'team-spotlight';
@@ -803,9 +528,9 @@
     <div class="team-spotlight-inner">
       <button class="icon-btn team-spotlight-close"
         type="button" aria-label="Close profile" autofocus>
-        <svg width="22" height="22" viewBox="0 0 24 24"
+        <svg width="24" height="24" viewBox="0 0 24 24"
           fill="none" stroke="currentColor"
-          stroke-width="1.8" aria-hidden="true">
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
@@ -864,9 +589,9 @@
       <span class="team-member-role"></span>
       <span class="team-member-action">
         View profile
-        <svg width="17" height="17" viewBox="0 0 24 24"
+        <svg width="24" height="24" viewBox="0 0 24 24"
           fill="none" stroke="currentColor"
-          stroke-width="1.8" aria-hidden="true">
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 17L17 7M7 7h10v10"/>
         </svg>
       </span>
@@ -897,410 +622,4 @@
       document.body.style.overflow = 'hidden';
     });
   });
-})();
-/* V3 - Cinematic page transitions */
-(() => {
-  const style = document.createElement('style');
-
-  style.textContent = `
-    .transition-veil {
-      opacity: 1;
-      background: #1B1E4A;
-      transform: translateY(101%);
-      transition: transform .2s cubic-bezier(.76, 0, .24, 1);
-    }
-
-    .transition-veil::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: #D21319;
-    }
-
-    .transition-veil.active {
-      transform: translateY(0);
-    }
-
-    .transition-veil img {
-      width: 120px;
-    }
-
-    .page-in {
-      animation: speakupPageEntrance .65s
-        cubic-bezier(.22, 1, .36, 1) both;
-    }
-
-    @keyframes speakupPageEntrance {
-      from {
-        opacity: 0;
-        translate: 0 12px;
-      }
-
-      to {
-        opacity: 1;
-        translate: 0 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .transition-veil {
-        display: none;
-      }
-
-      .page-in {
-        animation: none;
-      }
-    }
-  `;
-
-  document.head.append(style);
-})();
-/* V4.6 - Official interactive component library */
-(() => {
-  const root = document.documentElement;
-  const theme = document.querySelector('#theme');
-  const menu = document.querySelector('#menu');
-
-  const icons = {
-    moon: '<path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>',
-
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',
-
-    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-
-    close: '<path d="M6 6l12 12M18 6 6 18"/>'
-  };
-
-  function setIcon(element, name) {
-    if (!element) return;
-
-    element.innerHTML = `
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-        ${icons[name]}
-      </svg>
-    `;
-  }
-
-  function updateThemeIcon() {
-    setIcon(
-      theme,
-      root.dataset.theme === 'dark'
-        ? 'sun'
-        : 'moon'
-    );
-  }
-
-  function updateMenuIcon() {
-    setIcon(
-      menu,
-      menu?.getAttribute('aria-expanded') === 'true'
-        ? 'close'
-        : 'menu'
-    );
-  }
-
-  updateThemeIcon();
-  updateMenuIcon();
-
-  new MutationObserver(updateThemeIcon).observe(root, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
-
-  if (menu) {
-    new MutationObserver(updateMenuIcon).observe(menu, {
-      attributes: true,
-      attributeFilter: ['aria-expanded']
-    });
-  }
-
-  /* Standardise existing SVG icons */
-
-  document.querySelectorAll(
-    '.btn svg, .arrow svg, .icon-btn svg, ' +
-    '.team-member-action svg, .connector svg'
-  ).forEach(svg => {
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '24');
-    svg.setAttribute('height', '24');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-  });
-
-  /* One Crimson accent button per page */
-
-  const accents = [
-    ...document.querySelectorAll('.btn.accent')
-  ];
-
-  const primary =
-    document.querySelector('main .btn.accent') ||
-    accents[0];
-
-  accents.forEach(button => {
-    if (button === primary) return;
-
-    button.classList.remove('accent');
-    button.classList.add('outline');
-  });
-
-  /* Component styling */
-
-  const style = document.createElement('style');
-
-  style.textContent = `
-    .btn {
-      min-height: 52px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font: 700 16px/24px var(--head);
-      gap: 8px;
-      text-decoration: none;
-    }
-
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      transition:
-        background .25s ease,
-        color .25s ease,
-        border-color .25s ease,
-        transform .25s ease;
-    }
-
-    .icon-btn svg {
-      width: 24px;
-      height: 24px;
-      stroke-width: 2;
-      transition: transform .3s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(.94);
-    }
-
-    .btn svg,
-    .arrow svg,
-    .team-member-action svg {
-      width: 24px;
-      height: 24px;
-      stroke-width: 2;
-      flex-shrink: 0;
-    }
-
-    /* Accessible editorial hyperlinks */
-
-    main a:not(.btn):not(.card-link):not(.brand) {
-      color: var(--link);
-      text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 4px;
-      overflow-wrap: anywhere;
-      transition:
-        text-underline-offset .25s ease,
-        text-decoration-thickness .25s ease;
-    }
-
-    .footer a:not(.brand) {
-      color: var(--link);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    [data-theme="dark"] .footer a:not(.brand) {
-      color: #FF4A4F;
-    }
-
-    main .cta a:not(.btn) {
-      color: #FF4A4F;
-    }
-
-    main .cta .btn.outline {
-      color: #F4F1EA;
-      border-color: #F4F1EA;
-      --hover-fill: #12142F;
-    }
-
-    /* Preserve official Crimson accent */
-
-    main .cta .btn.accent {
-      background: #D21319;
-      color: #FFFFFF;
-      border-color: transparent;
-      --hover-fill: #B5101A;
-    }
-
-    /* Consistent form controls */
-
-    .contact-form {
-      gap: 24px;
-    }
-
-    .contact-form label {
-      gap: 8px;
-    }
-
-    .contact-form input,
-    .contact-form textarea,
-    .contact-form select {
-      border-radius: 14px 14px 14px 6px;
-      padding: 12px 16px;
-      min-height: 52px;
-      font: 400 16px/26px var(--body);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-
-      .icon-btn:hover {
-        color: var(--link);
-        border-color: var(--link);
-      }
-
-      .icon-btn:hover svg {
-        transform: scale(1.08);
-      }
-
-      main a:not(.btn):not(.card-link):not(.brand):hover,
-      .footer a:not(.brand):hover {
-        text-underline-offset: 8px;
-        text-decoration-thickness: 2px;
-      }
-
-      .btn:hover svg {
-        transform: translate(3px, -2px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .icon-btn,
-      .icon-btn svg,
-      .btn,
-      .btn svg {
-        transition: none;
-        transform: none !important;
-      }
-    }
-  `;
-
-  document.head.append(style);
-})();
-/* V4.9 - Page-specific brand components */
-
-(() => {
-
-  const main = document.querySelector('#main');
-
-  if (!main) return;
-
-  const page = location.pathname.split('/').pop();
-
-  const cards = [...main.querySelectorAll('.card')];
-
-  function findCard(heading) {
-    return cards.find(card =>
-      card.querySelector('h2, h3')?.textContent.trim()
-      === heading
-    );
-  }
-
-  /* About us */
-
-  if (page === 'about.html') {
-
-    findCard('Our mission')?.classList.add(
-      'brand-panel',
-      'mission-panel'
-    );
-
-    findCard('Our vision')?.classList.add(
-      'brand-panel',
-      'vision-panel'
-    );
-
-    findCard(
-      'It began at Rainbow Vistas Rock Garden.'
-    )?.classList.add('origin-panel');
-  }
-
-  /* Collaborations */
-
-  if (page === 'collaborations.html') {
-
-    const card = findCard('UNISON by SWIS Foundation');
-
-    if (card) {
-
-      card.classList.add('collaboration-panel');
-
-      const credit = document.createElement('p');
-
-      credit.className = 'collaboration-credit';
-
-      credit.textContent =
-        'Supported by UNISON by SWIS Foundation';
-
-      if (!card.querySelector('.collaboration-credit')) {
-        card.append(credit);
-      }
-    }
-  }
-
-  /* Gallery */
-
-  if (page === 'gallery.html') {
-
-    findCard(
-      'Our gallery is being prepared.'
-    )?.classList.add('gallery-panel');
-  }
-
-  /* Partnership prospectus */
-
-  if (page === 'partner.html') {
-
-    findCard(
-      'Partnership prospectus'
-    )?.classList.add('prospectus-panel');
-  }
-
-  /* Clarify homepage audience */
-
-  const hero = main.querySelector('.hero');
-
-  if (hero) {
-
-    const intro = hero.querySelector('.intro');
-
-    if (intro && !hero.querySelector('.audience-intro')) {
-
-      const audience = document.createElement('p');
-
-      audience.className = 'audience-intro muted';
-
-      audience.textContent =
-        'Practical English communication support for frontline workers.';
-
-      audience.style.marginTop = '16px';
-      audience.style.fontSize = '16px';
-      audience.style.lineHeight = '26px';
-
-      intro.after(audience);
-    }
-  }
-
 })();
