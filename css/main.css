@@ -609,3 +609,148 @@ main .grid4 {
     animation: none;
   }
 }
+/* V4.2 - Midnight Journal dark mode */
+
+[data-theme="dark"] {
+  --bg: #1B1E4A;
+  --ink: #F4F1EA;
+  --muted: #AFAEA2;
+  --panel: #12142F;
+  --surface: #12142F;
+  --link: #FF4A4F;
+  --rule: rgba(175, 174, 162, .35);
+}
+
+/* Editorial typography */
+
+[data-theme="dark"] #main .hero h1 {
+  color: #FF4A4F;
+}
+
+[data-theme="dark"] main .page-head h1 {
+  color: #F4F1EA;
+}
+
+[data-theme="dark"] main h2,
+[data-theme="dark"] main h3 {
+  color: #F4F1EA;
+}
+
+[data-theme="dark"] .hero .intro,
+[data-theme="dark"] .page-head .intro {
+  color: #E3E4EE;
+}
+
+/* Navigation and footer */
+
+[data-theme="dark"] .header,
+[data-theme="dark"] .footer {
+  background: #12142F;
+}
+
+[data-theme="dark"] .footer a {
+  color: #F4F1EA;
+}
+
+[data-theme="dark"] .footer a:hover {
+  color: #AFAEA2;
+}
+
+/* Refined editorial sections */
+
+[data-theme="dark"] main .card:not(.stat) {
+  background: transparent;
+  border-top: 1px solid var(--rule);
+}
+
+[data-theme="dark"] main .card-link:hover {
+  border-color: #D21319;
+}
+
+[data-theme="dark"] .card-link:hover h3 {
+  color: #FF4A4F;
+}
+
+/* Official Midnight Tint statistics */
+
+main .card.stat {
+  background: #E3E4EE;
+  color: #1B1E4A;
+  border: 0;
+  border-radius: 22px 22px 22px 6px;
+  padding: 24px;
+}
+
+main .stat strong {
+  color: #1B1E4A;
+  overflow-wrap: normal;
+}
+
+main .stat span {
+  color: #1B1E4A;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* Keep stats readable beside the logo animation */
+
+.logo-story-copy .stats .grid3 {
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+
+/* Restore official speech-corner panels */
+
+main .cta {
+  border-radius: 28px 28px 28px 6px;
+  padding: 32px;
+}
+
+[data-theme="dark"] main .cta {
+  background: #12142F;
+}
+
+[data-theme="dark"] .phrase-box {
+  background: #12142F;
+  border-radius: 22px 22px 22px 6px;
+}
+
+/* Branded button states */
+
+[data-theme="dark"] .btn:not(.accent):not(.outline):not(.white) {
+  background: #F4F1EA;
+  color: #1B1E4A;
+  --hover-fill: #E7E5DE;
+}
+
+[data-theme="dark"] .btn.outline {
+  color: #F4F1EA;
+  border-color: #F4F1EA;
+  --hover-fill: #12142F;
+}
+
+[data-theme="dark"] .btn.accent {
+  background: #D21319;
+  color: #FFFFFF;
+  --hover-fill: #B5101A;
+}
+
+/* No decorative effects */
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .cta,
+[data-theme="dark"] .phrase-box,
+[data-theme="dark"] .logo-story-stage {
+  box-shadow: none;
+  background-image: none;
+}
+
+@media (max-width: 760px) {
+  main .cta {
+    padding: 24px;
+  }
+
+  main .card.stat {
+    padding: 24px;
+  }
+}
