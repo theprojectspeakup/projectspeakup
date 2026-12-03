@@ -512,3 +512,378 @@
 
   scheduleRender();
 })();
+/* V3 - Interactive core team spotlight */
+(() => {
+  const profiles = [...document.querySelectorAll('main .profile')];
+
+  if (!profiles.length || !window.HTMLDialogElement) return;
+
+  const grid = profiles[0].parentElement;
+  grid.classList.add('speakup-team-grid');
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    main .speakup-team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    main .speakup-team-grid .profile {
+      padding: 0;
+      border: 0;
+      min-height: 0;
+      background: transparent;
+      grid-column: auto;
+    }
+
+    .team-member-button {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .team-portrait {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--panel);
+      margin-bottom: 20px;
+    }
+
+    .team-portrait .portrait-initials {
+      font: 800 clamp(45px, 7vw, 85px) var(--head);
+      color: var(--ink);
+      transition: transform .5s ease;
+    }
+
+    .team-portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition:
+        transform .65s cubic-bezier(.22, 1, .36, 1),
+        filter .5s ease;
+    }
+
+    .team-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s ease;
+    }
+
+    .team-member-name {
+      font: 700 clamp(21px, 2.4vw, 30px)/1.15 var(--head);
+      letter-spacing: -.025em;
+      transition: color .25s ease;
+    }
+
+    .team-member-role {
+      color: var(--link);
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 9px;
+    }
+
+    .team-member-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .team-member-action svg {
+      transition: transform .3s ease;
+    }
+
+    .team-member-button:focus-visible
+    .team-portrait::after {
+      transform: scaleX(1);
+    }
+
+    .team-member-button:focus-visible
+    .team-portrait img {
+      filter: grayscale(0);
+    }
+
+    .team-spotlight {
+      width: min(850px, calc(100vw - 32px));
+      max-width: none;
+      max-height: 90dvh;
+      padding: 0;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink);
+      overflow: auto;
+    }
+
+    .team-spotlight::backdrop {
+      background: rgba(18, 20, 47, .78);
+      backdrop-filter: blur(7px);
+    }
+
+    .team-spotlight[open] {
+      animation: spotlightIn .4s
+        cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .team-spotlight-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      position: relative;
+      border-top: 5px solid var(--red);
+    }
+
+    .team-spotlight-portrait {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 400px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .team-spotlight-portrait span {
+      font: 800 80px var(--head);
+    }
+
+    .team-spotlight-portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-spotlight-content {
+      padding: 65px 35px 40px;
+    }
+
+    .team-spotlight-role {
+      font-weight: 700;
+      color: var(--link);
+      margin-bottom: 15px;
+    }
+
+    .team-spotlight-content h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 25px;
+    }
+
+    .team-spotlight-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      background: var(--bg);
+    }
+
+    @keyframes spotlightIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .team-member-button:hover .team-portrait img {
+        transform: scale(1.05);
+        filter: grayscale(0);
+      }
+
+      .team-member-button:hover .portrait-initials {
+        transform: scale(1.06);
+      }
+
+      .team-member-button:hover .team-portrait::after {
+        transform: scaleX(1);
+      }
+
+      .team-member-button:hover .team-member-name {
+        color: var(--link);
+      }
+
+      .team-member-button:hover .team-member-action svg {
+        transform: translate(4px, -4px);
+      }
+    }
+
+    @media (max-width: 700px) {
+      main .speakup-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+      }
+
+      .team-spotlight-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .team-spotlight-portrait {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      .team-spotlight-content {
+        padding: 30px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .team-member-button *,
+      .team-portrait::after,
+      .team-spotlight {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  `;
+
+  document.head.append(style);
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'team-spotlight';
+  dialog.setAttribute('aria-labelledby', 'spotlight-name');
+
+  dialog.innerHTML = `
+    <div class="team-spotlight-inner">
+      <button class="icon-btn team-spotlight-close"
+        type="button" aria-label="Close profile" autofocus>
+        <svg width="22" height="22" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div class="team-spotlight-portrait"
+        aria-hidden="true"></div>
+
+      <div class="team-spotlight-content">
+        <p class="team-spotlight-role"></p>
+        <h2 id="spotlight-name"></h2>
+        <div class="dash"></div>
+        <p class="team-spotlight-bio"></p>
+      </div>
+    </div>
+  `;
+
+  document.body.append(dialog);
+
+  dialog.querySelector('.team-spotlight-close')
+    .addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  let previousOverflow = '';
+  let lastButton = null;
+
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = previousOverflow;
+    lastButton?.focus();
+  });
+
+  const portraitFiles = {
+    'Karanjot Singh Bagga': 'karanjot.webp',
+    'Anwita Sreepuvada': 'anwita.webp',
+    'Pritika Ajwani': 'pritika.webp'
+  };
+
+  function createPortrait(container, initials, file) {
+    container.replaceChildren();
+
+    const placeholder = document.createElement('span');
+    placeholder.className = 'portrait-initials';
+    placeholder.textContent = initials;
+    container.append(placeholder);
+
+    if (!file) return;
+
+    const image = new Image();
+    image.alt = '';
+
+    image.onload = () => container.append(image);
+    image.src = 'assets/team/' + file;
+  }
+
+  profiles.forEach(profile => {
+    const name = profile.querySelector('h3').textContent;
+    const role = profile.querySelector('.role').textContent;
+    const initials = profile.querySelector('.initials').textContent;
+    const bio = profile.querySelector('p:last-child').textContent;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'team-member-button';
+    button.setAttribute('aria-haspopup', 'dialog');
+
+    button.innerHTML = `
+      <span class="team-portrait" aria-hidden="true"></span>
+      <span class="team-member-name"></span>
+      <span class="team-member-role"></span>
+      <span class="team-member-action">
+        View profile
+        <svg width="17" height="17" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.8" aria-hidden="true">
+          <path d="M7 17L17 7M7 7h10v10"/>
+        </svg>
+      </span>
+    `;
+
+    button.querySelector('.team-member-name').textContent = name;
+    button.querySelector('.team-member-role').textContent = role;
+
+    createPortrait(
+      button.querySelector('.team-portrait'),
+      initials,
+      portraitFiles[name]
+    );
+
+    profile.replaceChildren(button);
+
+    button.addEventListener('click', () => {
+      lastButton = button;
+
+      createPortrait(
+        dialog.querySelector('.team-spotlight-portrait'),
+        initials,
+        portraitFiles[name]
+      );
+
+      dialog.querySelector('#spotlight-name').textContent = name;
+      dialog.querySelector('.team-spotlight-role').textContent = role;
+      dialog.querySelector('.team-spotlight-bio').textContent = bio;
+
+      previousOverflow = document.body.style.overflow;
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    });
+  });
+})();
