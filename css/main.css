@@ -340,3 +340,272 @@ a.brand:focus-visible img {
     scale: 1 !important;
   }
 }
+/* V4.1 - Official brand foundations and navigation */
+
+:root {
+  --stone-tint: #E7E5DE;
+  --crimson-tint: #FBE3E1;
+  --crimson-deep: #B5101A;
+}
+
+/* Official typography scale */
+
+body {
+  font: 400 16px/26px var(--body);
+}
+
+main h1,
+main .page-head h1 {
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+#main .hero h1 {
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+main h2 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+main h3 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+main .hero .intro,
+main .page-head .intro {
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.small,
+.note {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.eyebrow {
+  font: 700 12px/16px var(--head);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.dash {
+  width: 40px;
+  height: 6px;
+  margin-bottom: 16px;
+}
+
+main .stat strong {
+  font: 800 56px/56px var(--head);
+  letter-spacing: -.03em;
+}
+
+/* Official spacing */
+
+main .section {
+  padding: 64px 0;
+}
+
+main .section-head {
+  margin-bottom: 32px;
+  gap: 24px;
+}
+
+main .page-head {
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+
+main .grid2,
+main .grid3,
+main .grid4 {
+  gap: 24px;
+}
+
+/* Midnight Journal dark mode */
+
+[data-theme="dark"] {
+  --bg: #1B1E4A;
+  --ink: #F4F1EA;
+  --muted: #AFAEA2;
+  --panel: #12142F;
+  --surface: #12142F;
+  --link: #FF4A4F;
+  --rule: rgba(175, 174, 162, .35);
+}
+
+[data-theme="dark"] .header,
+[data-theme="dark"] .footer {
+  background: #12142F;
+}
+
+[data-theme="dark"] .drop-panel {
+  background: #12142F;
+}
+
+/* Interactive Our work dropdown */
+
+.dropdown summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+/* Replace text arrow with a proper SVG chevron */
+
+.dropdown summary::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-left: 0;
+  flex-shrink: 0;
+  background: currentColor;
+
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.dropdown summary:hover {
+  color: var(--link);
+}
+
+.dropdown[open] summary {
+  color: var(--link);
+}
+
+.dropdown[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.dropdown:not([open]) summary:hover::after {
+  transform: translateY(3px);
+}
+
+/* Dropdown panel */
+
+.drop-panel {
+  padding: 8px;
+  border-radius: 14px 14px 14px 6px;
+  min-width: 224px;
+}
+
+.dropdown[open] .drop-panel {
+  animation: speakupDropdown .3s
+    cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.drop-panel a {
+  padding: 12px;
+  border-radius: 8px 8px 8px 6px;
+  transition:
+    background .25s ease,
+    color .25s ease,
+    padding-left .25s ease;
+}
+
+.drop-panel a:hover,
+.drop-panel a:focus-visible {
+  padding-left: 16px;
+  color: var(--link);
+  background: var(--panel);
+}
+
+@keyframes speakupDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Official button dimensions */
+
+.btn {
+  min-height: 52px;
+  border-radius: 999px;
+  font-family: var(--head);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* Responsive typography */
+
+@media (max-width: 760px) {
+  #main .hero h1 {
+    font-size: clamp(36px, 8vw, 48px);
+    line-height: 1.08;
+  }
+
+  main h1,
+  main .page-head h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  main h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  main .section {
+    padding: 48px 0;
+  }
+
+  main .page-head {
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+
+  main .stat strong {
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  main .grid2,
+  main .grid3,
+  main .grid4 {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .dropdown summary {
+    justify-content: space-between;
+  }
+
+  .drop-panel {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown summary::after,
+  .drop-panel,
+  .drop-panel a {
+    transition: none;
+    animation: none;
+  }
+}
