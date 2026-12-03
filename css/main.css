@@ -1472,3 +1472,275 @@ dialog.team-spotlight .team-spotlight-close {
     transform: none !important;
   }
 }
+/* V4.8 - Official programme and learning components */
+
+/* Audience cards */
+
+#main article.card[data-status] {
+  padding: 24px;
+  border: 1px solid #DDD9CF;
+  border-radius: 22px 22px 22px 6px;
+  background: #F4F1EA;
+  color: #1B1E4A;
+}
+
+#main article.card[data-status="existing"] {
+  background: #E3E4EE;
+  border-color: #E3E4EE;
+}
+
+#main article.card[data-status] h3 {
+  color: #1B1E4A;
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+#main article.card[data-status] p {
+  color: #5E5D55;
+}
+
+/* Official status tags */
+
+#main .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font: 700 13px/20px var(--head);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+#main .tag.existing {
+  background: #E3E4EE;
+  color: #1B1E4A;
+}
+
+#main .tag.proposed {
+  background: #E7E5DE;
+  color: #5E5D55;
+}
+
+#main .tag.existing::before,
+#main .tag.proposed::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+#main .tag.existing::before {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#main .tag.proposed::before {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Interactive programme filters */
+
+#main .tabs {
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+#main .tabs button {
+  min-height: 48px;
+  padding: 12px 20px;
+  font: 700 16px/24px var(--head);
+  border-radius: 999px;
+}
+
+#main .tabs button[aria-selected="true"],
+#main .tabs button[aria-pressed="true"] {
+  background: #1B1E4A;
+  color: #FFFFFF;
+  border-color: #1B1E4A;
+}
+
+[data-theme="dark"] #main .tabs
+button[aria-selected="true"],
+[data-theme="dark"] #main .tabs
+button[aria-pressed="true"] {
+  background: #E3E4EE;
+  color: #1B1E4A;
+  border-color: #E3E4EE;
+}
+
+/* Official phrase bubbles */
+
+#main .phrase-box {
+  background: #F4F1EA;
+  color: #1B1E4A;
+  padding: 32px;
+  border: 1px solid #DDD9CF;
+  border-radius: 22px 22px 22px 6px;
+}
+
+#main .phrase-box .eyebrow {
+  color: #D21319;
+}
+
+#main .phrase-box .phrase {
+  font: 700 30px/40px var(--head);
+  color: #1B1E4A;
+  margin: 16px 0;
+}
+
+#main .phrase-box .quote {
+  color: #D21319;
+}
+
+#main .phrase-box p.muted {
+  border-top: 2px dotted #DDD9CF;
+  padding-top: 16px;
+  color: #5E5D55;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+#main .phrase-box::after {
+  --listening-dot: #1B1E4A;
+}
+
+/* ACT framework */
+
+#main article.card:has(.act-letter) {
+  padding: 24px;
+  background: #F4F1EA;
+  color: #1B1E4A;
+  border: 1px solid #DDD9CF;
+  border-radius: 22px 22px 22px 6px;
+}
+
+#main article.card:has(.act-letter) h3 {
+  color: #1B1E4A;
+}
+
+#main article.card:has(.act-letter) p {
+  color: #5E5D55;
+}
+
+#main article.card:has(.act-letter) p:last-child {
+  font-weight: 600;
+  color: #1B1E4A;
+  border-top: 1px solid #DDD9CF;
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+#main .act-letter {
+  width: 56px;
+  height: 56px;
+  font: 800 32px/40px var(--head);
+  background: #1B1E4A;
+  color: #FFFFFF;
+}
+
+#main .act-letter.red {
+  background: #D21319;
+  color: #FFFFFF;
+}
+
+#main .act-letter.stone {
+  background: #AFAEA2;
+  color: #1B1E4A;
+}
+
+/* Official 45-minute session timeline */
+
+#main .timeline-bar {
+  display: flex;
+  gap: 4px;
+  border-radius: 0;
+  overflow: visible;
+  margin: 24px 0;
+}
+
+#main .timeline-bar button {
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 4px;
+  font-size: 13px;
+  line-height: 20px;
+  border-radius: 8px 8px 8px 6px;
+  position: relative;
+}
+
+#main .timeline-bar button::before {
+  display: block;
+  font-weight: 700;
+}
+
+#main .timeline-bar button:nth-child(1)::before {
+  content: "Check-in";
+}
+
+#main .timeline-bar button:nth-child(2)::before {
+  content: "Revision";
+}
+
+#main .timeline-bar button:nth-child(3)::before {
+  content: "New phrases";
+}
+
+#main .timeline-bar button:nth-child(4)::before {
+  content: "Practice and role-play";
+}
+
+#main .timeline-bar button:nth-child(5)::before {
+  content: "Feedback";
+}
+
+#main .timeline-bar button[aria-pressed="true"] {
+  box-shadow: none;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+#main .card:has(#session-detail) {
+  background: #E3E4EE;
+  color: #1B1E4A;
+  padding: 24px;
+  border: 0;
+  border-radius: 22px 22px 22px 6px;
+}
+
+#main #session-detail {
+  color: #1B1E4A;
+}
+
+/* Responsive learning components */
+
+@media (max-width: 760px) {
+  #main .phrase-box {
+    padding: 24px;
+  }
+
+  #main .phrase-box .phrase {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  #main .timeline-bar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #main .timeline-bar button {
+    flex: none;
+    min-height: 52px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+}
