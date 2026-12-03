@@ -955,3 +955,244 @@
 
   document.head.append(style);
 })();
+/* V4.6 - Official interactive component library */
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme');
+  const menu = document.querySelector('#menu');
+
+  const icons = {
+    moon: '<path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>',
+
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',
+
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+
+  function setIcon(element, name) {
+    if (!element) return;
+
+    element.innerHTML = `
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        ${icons[name]}
+      </svg>
+    `;
+  }
+
+  function updateThemeIcon() {
+    setIcon(
+      theme,
+      root.dataset.theme === 'dark'
+        ? 'sun'
+        : 'moon'
+    );
+  }
+
+  function updateMenuIcon() {
+    setIcon(
+      menu,
+      menu?.getAttribute('aria-expanded') === 'true'
+        ? 'close'
+        : 'menu'
+    );
+  }
+
+  updateThemeIcon();
+  updateMenuIcon();
+
+  new MutationObserver(updateThemeIcon).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+
+  if (menu) {
+    new MutationObserver(updateMenuIcon).observe(menu, {
+      attributes: true,
+      attributeFilter: ['aria-expanded']
+    });
+  }
+
+  /* Standardise existing SVG icons */
+
+  document.querySelectorAll(
+    '.btn svg, .arrow svg, .icon-btn svg, ' +
+    '.team-member-action svg, .connector svg'
+  ).forEach(svg => {
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '24');
+    svg.setAttribute('height', '24');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+  });
+
+  /* One Crimson accent button per page */
+
+  const accents = [
+    ...document.querySelectorAll('.btn.accent')
+  ];
+
+  const primary =
+    document.querySelector('main .btn.accent') ||
+    accents[0];
+
+  accents.forEach(button => {
+    if (button === primary) return;
+
+    button.classList.remove('accent');
+    button.classList.add('outline');
+  });
+
+  /* Component styling */
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    .btn {
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font: 700 16px/24px var(--head);
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+    }
+
+    .icon-btn svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+      transition: transform .3s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(.94);
+    }
+
+    .btn svg,
+    .arrow svg,
+    .team-member-action svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Accessible editorial hyperlinks */
+
+    main a:not(.btn):not(.card-link):not(.brand) {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+      transition:
+        text-underline-offset .25s ease,
+        text-decoration-thickness .25s ease;
+    }
+
+    .footer a:not(.brand) {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    [data-theme="dark"] .footer a:not(.brand) {
+      color: #FF4A4F;
+    }
+
+    main .cta a:not(.btn) {
+      color: #FF4A4F;
+    }
+
+    main .cta .btn.outline {
+      color: #F4F1EA;
+      border-color: #F4F1EA;
+      --hover-fill: #12142F;
+    }
+
+    /* Preserve official Crimson accent */
+
+    main .cta .btn.accent {
+      background: #D21319;
+      color: #FFFFFF;
+      border-color: transparent;
+      --hover-fill: #B5101A;
+    }
+
+    /* Consistent form controls */
+
+    .contact-form {
+      gap: 24px;
+    }
+
+    .contact-form label {
+      gap: 8px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      border-radius: 14px 14px 14px 6px;
+      padding: 12px 16px;
+      min-height: 52px;
+      font: 400 16px/26px var(--body);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+      .icon-btn:hover {
+        color: var(--link);
+        border-color: var(--link);
+      }
+
+      .icon-btn:hover svg {
+        transform: scale(1.08);
+      }
+
+      main a:not(.btn):not(.card-link):not(.brand):hover,
+      .footer a:not(.brand):hover {
+        text-underline-offset: 8px;
+        text-decoration-thickness: 2px;
+      }
+
+      .btn:hover svg {
+        transform: translate(3px, -2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .icon-btn,
+      .icon-btn svg,
+      .btn,
+      .btn svg {
+        transition: none;
+        transform: none !important;
+      }
+    }
+  `;
+
+  document.head.append(style);
+})();
