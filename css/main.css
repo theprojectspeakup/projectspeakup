@@ -875,6 +875,28 @@ html {
   .header .mobile-partner {
     display: block !important;
   }
+
+  .header:not(.nav-ready) {
+    position: static;
+  }
+
+  .header:not(.nav-ready) .nav {
+    flex-wrap: wrap;
+  }
+
+  .header:not(.nav-ready) .navlinks {
+    display: flex;
+    position: static;
+    flex: 0 0 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .header:not(.nav-ready) .tools {
+    display: none;
+  }
 }
 
 /* Approved speech-bubble logo on narrow screens */
@@ -1892,6 +1914,11 @@ button[aria-pressed="true"] {
 #main .contact-form input:focus,
 #main .contact-form textarea:focus {
   border-color: var(--link);
+}
+
+.contact-form:not([hidden]) + .mailform-fallback,
+.phrase-box:not([hidden]) + .phrase-box:not([hidden]) {
+  margin-top: 16px;
 }
 
 /* Partnership prospectus */

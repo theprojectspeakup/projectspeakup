@@ -3,6 +3,8 @@
     theme = document.querySelector('#theme'),
     menu = document.querySelector('#menu'),
     nav = document.querySelector('#site-nav');
+  const navContainer = nav.closest('.nav');
+  const dropdown = nav.querySelector('.dropdown');
 
   root.classList.add('js');
 
@@ -24,29 +26,47 @@
     syncTheme();
   });
 
-  function closeMenu() {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
+  function setMenuOpen(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    if (!open) dropdown.open = false;
   }
 
   menu.addEventListener('click', () => {
-    let open = nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
+    const open = !nav.classList.contains('open');
+    setMenuOpen(open);
+    const focusTarget = open ? nav.querySelector('a[href]') : menu;
+    focusTarget.focus({ preventScroll: true });
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeMenu();
-      document.querySelectorAll('.dropdown[open]').forEach(x => x.removeAttribute('open'));
+    if (e.key !== 'Escape' || e.defaultPrevented || !navContainer.contains(e.target)) return;
+
+    if (dropdown.open && dropdown.contains(e.target)) {
+      dropdown.open = false;
+      dropdown.querySelector('summary').focus();
+    } else if (nav.classList.contains('open') && menu.getClientRects().length) {
+      setMenuOpen(false);
+      menu.focus();
+    } else if (dropdown.open) {
+      dropdown.open = false;
+    } else {
+      return;
     }
+
+    e.preventDefault();
   });
 
   document.addEventListener('click', e => {
-    document.querySelectorAll('.dropdown[open]').forEach(x => {
-      if (!x.contains(e.target)) x.removeAttribute('open');
-    });
-    if (!e.target.closest('.nav')) closeMenu();
+    // The icon renderer can replace the clicked SVG before the event bubbles here.
+    const path = e.composedPath();
+    if (dropdown.open && !path.includes(dropdown)) dropdown.open = false;
+    if (nav.classList.contains('open') && !path.includes(navContainer)) setMenuOpen(false);
   });
+
+  navContainer.closest('.header').classList.add('nav-ready');
+  theme.hidden = false;
+  menu.hidden = false;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -95,20 +115,25 @@
   addEventListener('pageshow', () => veil.classList.remove('active'));
 
   document.querySelectorAll('[data-tabs]').forEach(group => {
-    const buttons = [...group.querySelectorAll('[role=tab]')];
+    const tablist = group.querySelector('[role=tablist]');
+    const buttons = [...tablist.querySelectorAll('[role=tab]')];
+    const panels = buttons.map(button =>
+      document.getElementById(button.getAttribute('aria-controls'))
+    );
 
     function pick(b, focus = false) {
-      buttons.forEach(x => {
+      buttons.forEach((x, i) => {
         const selected = x === b;
         x.setAttribute('aria-selected', String(selected));
         x.tabIndex = selected ? 0 : -1;
-        const p = document.getElementById(x.getAttribute('aria-controls'));
-        if (p) p.hidden = !selected;
+        panels[i].hidden = !selected;
       });
       if (focus) b.focus();
     }
 
     buttons.forEach((b, i) => {
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', b.id);
       b.addEventListener('click', () => pick(b));
 
       b.addEventListener('keydown', e => {
@@ -127,6 +152,7 @@
     });
 
     pick(buttons.find(b => b.getAttribute('aria-selected') === 'true') || buttons[0]);
+    tablist.hidden = false;
   });
 
   document.querySelectorAll('[data-filter]').forEach(g => {
@@ -155,19 +181,23 @@
   );
 
   document.querySelectorAll('[data-mailform]').forEach(form => {
+    // Keep these controls out of native form submissions.
+    const fields = [...form.querySelectorAll('[data-mail-field]')];
+    const status = form.querySelector('[data-form-status]');
+
     form.addEventListener('submit', e => {
       e.preventDefault();
 
-      const f = new FormData(form),
-        lines = [...f].map(([k, v]) => k + ': ' + v);
+      const lines = fields.map(field => field.dataset.mailField + ': ' + field.value);
 
       location.href = 'mailto:theprojectspeakup@gmail.com?subject=' +
         encodeURIComponent(form.dataset.mailform) +
         '&body=' + encodeURIComponent(lines.join('\n\n'));
 
-      form.querySelector('[data-form-status]').textContent =
+      status.textContent =
         'Your email app should open with a draft. Review and send it there. If it does not open, email us directly.';
     });
+    form.hidden = false;
   });
 })();
 /* V3 - Replace text arrows with SVG icons */
