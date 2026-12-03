@@ -1129,3 +1129,153 @@ body:has(.logo-story) .header .btn.accent {
     transform: none;
   }
 }
+/* V4.5 - Official brand graphic elements */
+
+/* Brand graphic colours */
+
+:root {
+  --connection-line: #D21319;
+  --connection-node: #1B1E4A;
+  --listening-dot: #1B1E4A;
+}
+
+[data-theme="dark"] {
+  --connection-line: #AFAEA2;
+  --connection-node: #D21319;
+  --listening-dot: #AFAEA2;
+}
+
+/* Crimson dash on section openers */
+
+main .section-head h2::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 6px;
+  border-radius: 999px;
+  background: #D21319;
+  margin-bottom: 16px;
+}
+
+/* Listening dots after the homepage introduction */
+
+.logo-story .hero .intro::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 12px;
+  margin-top: 24px;
+  background:
+    radial-gradient(
+      circle at 6px 6px,
+      var(--listening-dot) 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 22px 6px,
+      var(--listening-dot) 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 38px 6px,
+      var(--listening-dot) 4px,
+      transparent 4.5px
+    );
+}
+
+/* Connection lines on the impact timeline */
+
+main .milestone {
+  position: relative;
+  padding: 8px 0 40px 32px;
+  border: 0;
+  gap: 24px;
+}
+
+/* Timeline nodes */
+
+main .milestone::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--connection-node);
+}
+
+/* Three-pixel dotted connections */
+
+main .milestone:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 30px;
+  bottom: -8px;
+  width: 3px;
+  border-left: 3px dotted var(--connection-line);
+}
+
+main .milestone:last-child {
+  padding-bottom: 0;
+}
+
+main .milestone time {
+  font: 700 16px/26px var(--head);
+}
+
+/* Subtle timeline interaction */
+
+main .milestone::before {
+  transition: background .25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main .milestone:hover::before {
+    background: var(--link);
+  }
+}
+
+/* Listening dots inside practical phrase panels */
+
+.phrase-box::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 12px;
+  margin-top: 24px;
+  background:
+    radial-gradient(
+      circle at 6px 6px,
+      var(--listening-dot) 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 22px 6px,
+      var(--listening-dot) 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 38px 6px,
+      var(--listening-dot) 4px,
+      transparent 4.5px
+    );
+}
+
+/* Mobile timeline */
+
+@media (max-width: 760px) {
+  main .milestone {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-left: 28px;
+    padding-bottom: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .milestone::before {
+    transition: none;
+  }
+}
