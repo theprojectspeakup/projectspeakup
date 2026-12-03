@@ -895,3 +895,63 @@
     org.closest('section')?.remove();
   }
 })();
+/* V3 - Cinematic page transitions */
+(() => {
+  const style = document.createElement('style');
+
+  style.textContent = `
+    .transition-veil {
+      opacity: 1;
+      background: #1B1E4A;
+      transform: translateY(101%);
+      transition: transform .2s cubic-bezier(.76, 0, .24, 1);
+    }
+
+    .transition-veil::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: #D21319;
+    }
+
+    .transition-veil.active {
+      transform: translateY(0);
+    }
+
+    .transition-veil img {
+      width: 120px;
+    }
+
+    .page-in {
+      animation: speakupPageEntrance .65s
+        cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes speakupPageEntrance {
+      from {
+        opacity: 0;
+        translate: 0 12px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .transition-veil {
+        display: none;
+      }
+
+      .page-in {
+        animation: none;
+      }
+    }
+  `;
+
+  document.head.append(style);
+})();
