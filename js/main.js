@@ -887,3 +887,11 @@
     });
   });
 })();
+/* V3 - Remove organisational chart */
+(() => {
+  const org = document.querySelector('main .org');
+
+  if (org) {
+    org.closest('section')?.remove();
+  }
+})();
