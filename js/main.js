@@ -839,31 +839,16 @@
     lastButton?.focus();
   });
 
-  const portraitFiles = {
-    'Karanjot Singh Bagga': 'karanjot.webp',
-    'Anwita Sreepuvada': 'anwita.webp',
-    'Pritika Ajwani': 'pritika.webp'
-  };
-
-  function createPortrait(container, initials, file) {
-    container.replaceChildren();
-
+  function createInitials(initials) {
     const placeholder = document.createElement('span');
     placeholder.className = 'portrait-initials';
     placeholder.textContent = initials;
-    container.append(placeholder);
-
-    if (!file) return;
-
-    const image = new Image();
-    image.alt = '';
-
-    image.onload = () => container.append(image);
-    image.src = 'assets/team/' + file;
+    return placeholder;
   }
 
-  profiles.forEach(profile => {
-    const name = profile.querySelector('h3').textContent;
+  profiles.forEach((profile, index) => {
+    const heading = profile.querySelector('h2');
+    const name = heading.textContent;
     const role = profile.querySelector('.role').textContent;
     const initials = profile.querySelector('.initials').textContent;
     const bio = profile.querySelector('p:last-child').textContent;
@@ -887,25 +872,21 @@
       </span>
     `;
 
-    button.querySelector('.team-member-name').textContent = name;
+    const nameLabel = button.querySelector('.team-member-name');
+    nameLabel.id = 'team-member-' + (index + 1);
+    nameLabel.textContent = name;
     button.querySelector('.team-member-role').textContent = role;
 
-    createPortrait(
-      button.querySelector('.team-portrait'),
-      initials,
-      portraitFiles[name]
-    );
-
-    profile.replaceChildren(button);
+    button.querySelector('.team-portrait').append(createInitials(initials));
+    heading.className = 'profile-heading';
+    heading.setAttribute('aria-labelledby', nameLabel.id);
+    heading.replaceChildren(button);
+    profile.replaceChildren(heading);
 
     button.addEventListener('click', () => {
       lastButton = button;
 
-      createPortrait(
-        dialog.querySelector('.team-spotlight-portrait'),
-        initials,
-        portraitFiles[name]
-      );
+      dialog.querySelector('.team-spotlight-portrait').replaceChildren(createInitials(initials));
 
       dialog.querySelector('#spotlight-name').textContent = name;
       dialog.querySelector('.team-spotlight-role').textContent = role;
@@ -916,14 +897,6 @@
       document.body.style.overflow = 'hidden';
     });
   });
-})();
-/* V3 - Remove organisational chart */
-(() => {
-  const org = document.querySelector('main .org');
-
-  if (org) {
-    org.closest('section')?.remove();
-  }
 })();
 /* V3 - Cinematic page transitions */
 (() => {
@@ -1240,7 +1213,7 @@
 
   function findCard(heading) {
     return cards.find(card =>
-      card.querySelector('h3')?.textContent.trim()
+      card.querySelector('h2, h3')?.textContent.trim()
       === heading
     );
   }
