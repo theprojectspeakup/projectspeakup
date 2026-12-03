@@ -1279,3 +1279,196 @@ main .milestone::before {
     transition: none;
   }
 }
+/* V4.7 - Brand-aligned core team */
+
+/* Equal profile dimensions */
+
+#main .speakup-team-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#main .speakup-team-grid .profile {
+  grid-column: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#main .team-member-button {
+  height: 100%;
+}
+
+/* Official speech-corner portrait frames */
+
+#main .team-portrait {
+  aspect-ratio: 4 / 5;
+  border-radius: 22px 22px 22px 6px;
+  background: #E3E4EE;
+  margin-bottom: 24px;
+}
+
+#main .team-portrait .portrait-initials {
+  color: #1B1E4A;
+  font: 800 56px/1 var(--head);
+}
+
+[data-theme="dark"] #main .team-portrait {
+  background: #12142F;
+}
+
+[data-theme="dark"] #main .team-portrait .portrait-initials {
+  color: #AFAEA2;
+}
+
+/* Official typography */
+
+#main .team-member-name {
+  font: 700 22px/30px var(--head);
+  letter-spacing: normal;
+  min-height: 60px;
+}
+
+#main .team-member-role {
+  font: 700 16px/26px var(--body);
+  margin-top: 8px;
+}
+
+#main .team-member-action {
+  margin-top: auto;
+  padding-top: 24px;
+  font: 600 16px/26px var(--body);
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Crimson dash on profile interaction */
+
+#main .team-portrait::after {
+  inset: auto auto 16px 16px;
+  width: 40px;
+  height: 6px;
+  border-radius: 999px;
+  background: #D21319;
+}
+
+/* Preserve approved portrait colour treatment */
+
+#main .team-portrait img,
+#main .team-member-button:hover .team-portrait img,
+#main .team-member-button:focus-visible .team-portrait img {
+  filter: none;
+}
+
+/* Branded spotlight dialog */
+
+dialog.team-spotlight {
+  width: min(840px, calc(100vw - 32px));
+  border-radius: 28px 28px 28px 6px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  box-shadow: none;
+}
+
+dialog.team-spotlight::backdrop {
+  background: rgba(18, 20, 47, .85);
+  backdrop-filter: none;
+}
+
+dialog.team-spotlight .team-spotlight-inner {
+  border-top: 6px solid #D21319;
+}
+
+dialog.team-spotlight .team-spotlight-portrait {
+  background: #E3E4EE;
+  color: #1B1E4A;
+}
+
+[data-theme="dark"] dialog.team-spotlight
+.team-spotlight-portrait {
+  background: #12142F;
+  color: #AFAEA2;
+}
+
+dialog.team-spotlight .team-spotlight-content {
+  padding: 64px 32px 32px;
+}
+
+dialog.team-spotlight .team-spotlight-role {
+  font: 700 16px/26px var(--body);
+  margin-bottom: 16px;
+}
+
+dialog.team-spotlight h2 {
+  font: 800 48px/54px var(--head);
+  margin-bottom: 24px;
+  letter-spacing: -.02em;
+}
+
+dialog.team-spotlight .team-spotlight-bio {
+  font: 400 16px/26px var(--body);
+}
+
+dialog.team-spotlight .team-spotlight-close {
+  top: 16px;
+  right: 16px;
+}
+
+/* Restrained interactive motion */
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main .team-member-button:hover .portrait-initials {
+    transform: translateY(-4px);
+  }
+
+  #main .team-member-button:hover .team-portrait img {
+    transform: scale(1.025);
+  }
+
+  #main .team-member-button:hover .team-member-action {
+    text-underline-offset: 8px;
+  }
+}
+
+/* Responsive team layout */
+
+@media (max-width: 760px) {
+
+  #main .speakup-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  dialog.team-spotlight .team-spotlight-content {
+    padding: 32px 24px;
+  }
+
+  dialog.team-spotlight h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+
+  #main .speakup-team-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  #main .team-member-name {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #main .team-member-button *,
+  dialog.team-spotlight {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
