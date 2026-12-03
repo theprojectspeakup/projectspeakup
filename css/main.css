@@ -913,3 +913,219 @@ html {
     scroll-padding-top: 116px;
   }
 }
+/* V4.4 - Homepage editorial composition */
+
+/* Preserve the scroll-driven logo layout */
+
+.logo-story .logo-story-copy .hero {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.logo-story .logo-story-copy .hero h1 {
+  font-size: clamp(40px, 4.5vw, 64px);
+  line-height: 1.0625;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  letter-spacing: -.025em;
+  overflow-wrap: normal;
+}
+
+.logo-story .hero .intro {
+  max-width: 440px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.logo-story .hero .actions {
+  margin-top: 32px;
+  gap: 12px;
+}
+
+/* Editorial hero composition */
+
+@media (min-width: 961px) {
+  .logo-story .logo-story-copy .hero {
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Official statistics */
+
+.logo-story .logo-story-copy .stats {
+  padding-top: 32px;
+  padding-bottom: 64px;
+  border-top: 1px solid var(--rule);
+}
+
+.logo-story .logo-story-copy .stats .grid3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.logo-story .stats .card.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: #E3E4EE;
+  color: #1B1E4A;
+  border: 0;
+  border-radius: 22px 22px 22px 6px;
+}
+
+.logo-story .stats .stat strong {
+  font-size: clamp(28px, 3.5vw, 56px);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -.03em;
+}
+
+.logo-story .stats .stat span {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.logo-story .stats .note {
+  margin-top: 16px;
+}
+
+/* Editorial navigation instead of generic cards */
+
+.logo-story .logo-story-copy .section-head {
+  display: block;
+  margin-bottom: 32px;
+}
+
+.logo-story .section-head h2 {
+  margin-bottom: 16px;
+}
+
+.logo-story .section .grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.logo-story .section .card-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 4px 16px;
+  padding: 24px 0;
+  min-height: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+.logo-story .card-link .eyebrow {
+  grid-column: 1;
+}
+
+.logo-story .card-link h3 {
+  grid-column: 1;
+  margin: 4px 0;
+}
+
+.logo-story .card-link p {
+  grid-column: 1;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.logo-story .card-link .arrow {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  padding: 0;
+}
+
+.logo-story .card-link .arrow svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo-story .card-link:hover {
+    transform: none;
+    border-color: var(--link);
+  }
+
+  .logo-story .card-link:hover .arrow {
+    transform: translate(4px, -4px);
+  }
+}
+
+/* Preserve the official speech-corner CTA */
+
+.logo-story .logo-story-copy .cta {
+  grid-template-columns: 1fr;
+  border-radius: 28px 28px 28px 6px;
+  padding: 32px;
+  margin-top: 32px;
+  margin-bottom: 64px;
+}
+
+.logo-story .cta h2 {
+  color: #F4F1EA;
+}
+
+.logo-story .cta .btn {
+  background: transparent;
+  border-color: #F4F1EA;
+  color: #F4F1EA;
+  --hover-fill: #12142F;
+}
+
+/* Keep the hero action as the primary Crimson CTA */
+
+body:has(.logo-story) .header .btn.accent {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+  --hover-fill: var(--panel);
+}
+
+/* Mobile editorial layout */
+
+@media (max-width: 960px) {
+  .logo-story .logo-story-copy .hero {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo-story .logo-story-copy .hero h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .logo-story .stats .card.stat {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .logo-story .stats .stat strong {
+    font-size: 28px;
+  }
+
+  .logo-story .logo-story-copy .cta {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-story .card-link:hover .arrow {
+    transform: none;
+  }
+}
