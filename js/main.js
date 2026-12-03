@@ -1196,3 +1196,108 @@
 
   document.head.append(style);
 })();
+/* V4.9 - Page-specific brand components */
+
+(() => {
+
+  const main = document.querySelector('#main');
+
+  if (!main) return;
+
+  const page = location.pathname.split('/').pop();
+
+  const cards = [...main.querySelectorAll('.card')];
+
+  function findCard(heading) {
+    return cards.find(card =>
+      card.querySelector('h3')?.textContent.trim()
+      === heading
+    );
+  }
+
+  /* About us */
+
+  if (page === 'about.html') {
+
+    findCard('Our mission')?.classList.add(
+      'brand-panel',
+      'mission-panel'
+    );
+
+    findCard('Our vision')?.classList.add(
+      'brand-panel',
+      'vision-panel'
+    );
+
+    findCard(
+      'It began at Rainbow Vistas Rock Garden.'
+    )?.classList.add('origin-panel');
+  }
+
+  /* Collaborations */
+
+  if (page === 'collaborations.html') {
+
+    const card = findCard('UNISON by SWIS Foundation');
+
+    if (card) {
+
+      card.classList.add('collaboration-panel');
+
+      const credit = document.createElement('p');
+
+      credit.className = 'collaboration-credit';
+
+      credit.textContent =
+        'Supported by UNISON by SWIS Foundation';
+
+      if (!card.querySelector('.collaboration-credit')) {
+        card.append(credit);
+      }
+    }
+  }
+
+  /* Gallery */
+
+  if (page === 'gallery.html') {
+
+    findCard(
+      'Our gallery is being prepared.'
+    )?.classList.add('gallery-panel');
+  }
+
+  /* Partnership prospectus */
+
+  if (page === 'partner.html') {
+
+    findCard(
+      'Partnership prospectus'
+    )?.classList.add('prospectus-panel');
+  }
+
+  /* Clarify homepage audience */
+
+  const hero = main.querySelector('.hero');
+
+  if (hero) {
+
+    const intro = hero.querySelector('.intro');
+
+    if (intro && !hero.querySelector('.audience-intro')) {
+
+      const audience = document.createElement('p');
+
+      audience.className = 'audience-intro muted';
+
+      audience.textContent =
+        'Practical English communication support for frontline workers.';
+
+      audience.style.marginTop = '16px';
+      audience.style.fontSize = '16px';
+      audience.style.lineHeight = '26px';
+
+      intro.after(audience);
+    }
+  }
+
+})();
