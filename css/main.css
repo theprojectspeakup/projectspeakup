@@ -15,3 +15,117 @@
 .progress-line {
   display: none !important;
 }
+/* V3 - Editorial design refinement */
+
+.eyebrow,
+.tag {
+  text-transform: none;
+  letter-spacing: 0.025em;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+main .card,
+main .card.surface {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 28px 4px;
+}
+
+main .grid2,
+main .grid3,
+main .grid4 {
+  gap: 30px;
+}
+
+main .card-link {
+  min-height: 160px;
+  transition: transform 0.3s ease;
+}
+
+main .card-link:hover {
+  transform: translateX(6px);
+}
+
+main .card-link .arrow {
+  transition: transform 0.3s ease;
+}
+
+main .card-link:hover .arrow {
+  transform: translateX(8px);
+}
+
+main .stat {
+  padding: 28px 4px;
+}
+
+main .profile {
+  min-height: 0;
+  padding: 35px 4px;
+}
+
+main .section {
+  padding: 85px 0;
+}
+
+main .section-head {
+  margin-bottom: 45px;
+}
+
+main .page-head {
+  padding-top: 100px;
+  padding-bottom: 70px;
+}
+
+main .cta {
+  border-radius: 6px;
+}
+
+.navlinks > a {
+  position: relative;
+}
+
+.navlinks > a::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+
+.navlinks > a:hover::after,
+.navlinks > a[aria-current="page"]::after {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  main .section {
+    padding: 48px 0;
+  }
+
+  main .page-head {
+    padding-top: 55px;
+    padding-bottom: 40px;
+  }
+
+  main .grid2,
+  main .grid3,
+  main .grid4 {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .card-link:hover,
+  main .card-link:hover .arrow {
+    transform: none;
+  }
+}
