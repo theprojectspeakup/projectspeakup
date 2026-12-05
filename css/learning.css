@@ -384,6 +384,7 @@
   margin-block-start: var(--space-xs);
 }
 
+.enhancing .lesson-tabs[hidden],
 .lesson-tabs:not([hidden]) {
   display: flex;
   align-items: stretch;
@@ -392,6 +393,9 @@
   border-block-end: 1px solid var(--stone);
   margin-block: .625rem var(--space-md);
 }
+
+.enhancing .lesson-tabs[hidden] { display: flex !important; visibility: hidden; }
+.enhancing .lesson-page .phrase-box:not(#phrase0) { display: none; }
 
 .lesson-tabs button {
   position: relative;

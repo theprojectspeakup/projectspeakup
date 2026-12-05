@@ -225,14 +225,14 @@ a:hover .link-icon, button:hover .link-icon { transform: translate(.15em, -.12em
   .dropdown summary { justify-content: space-between; }
   .drop-panel { position: static; border: 0; padding-left: var(--space-lg); }
   .navlinks > .mobile-partner { display: flex; }
-  .js .nav-ready .navlinks { display: none; }
+  .enhancing .header:not(.nav-ready) .navlinks, .js .nav-ready .navlinks { display: none; }
   .js .nav-ready .navlinks.open { display: flex; animation: panel-in var(--flow) var(--ease) both; }
   .icon-btn.menu { display: grid; }
   .tools > .btn { display: none; }
-  .header:not(.nav-ready) { position: static; }
-  .header:not(.nav-ready) .nav { flex-wrap: wrap; padding-block: var(--space-md); }
-  .header:not(.nav-ready) .navlinks { position: static; flex: 0 0 100%; padding: 0; max-height: none; overflow: visible; border-bottom: 0; }
-  .header:not(.nav-ready) .tools { display: none; }
+  :root:not(.enhancing) .header:not(.nav-ready) { position: static; }
+  :root:not(.enhancing) .header:not(.nav-ready) .nav { flex-wrap: wrap; padding-block: var(--space-md); }
+  :root:not(.enhancing) .header:not(.nav-ready) .navlinks { position: static; flex: 0 0 100%; padding: 0; max-height: none; overflow: visible; border-bottom: 0; }
+  :root:not(.enhancing) .header:not(.nav-ready) .tools { display: none; }
 }
 
 @supports (transition-behavior: allow-discrete) {
