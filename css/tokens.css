@@ -1,0 +1,54 @@
+:root {
+  --navy: #1b1e4a;
+  --deep: #12142f;
+  --red: #d21319;
+  --stone: #afaea2;
+  --paper: #f4f1ea;
+  --tint: #e3e4ee;
+  --stone-tint: #e7e5de;
+  --crimson-tint: #fbe3e1;
+  --redlight: #ff4a4f;
+  --white: #ffffff;
+  --line: #ddd9cf;
+  --stone-dark: #5e5d55;
+  --crimson-deep: #b5101a;
+  --bg: var(--paper);
+  --ink: var(--navy);
+  --muted: var(--stone-dark);
+  --surface: var(--white);
+  --panel: var(--tint);
+  --rule: var(--stone);
+  --link: var(--crimson-deep);
+  --focus: var(--crimson-deep);
+  --visual-ground: var(--crimson-tint);
+  --visual-rule: var(--red);
+  --head: "Bricolage Grotesque", Arial, sans-serif;
+  --body: "Hanken Grotesk", Arial, sans-serif;
+  --colour-overlay: color-mix(in srgb, var(--deep) 84%, transparent);
+  --measure: 81rem;
+  --gutter: clamp(1.125rem, 4.2vi, 4rem);
+  --ease: cubic-bezier(.2, .72, .25, 1);
+  --instant: 160ms;
+  --flow: 260ms;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--deep);
+  --ink: var(--paper);
+  --muted: var(--stone);
+  --surface: var(--navy);
+  --panel: var(--navy);
+  --rule: color-mix(in srgb, var(--stone) 47%, var(--navy));
+  --link: var(--redlight);
+  --focus: var(--redlight);
+  --visual-ground: var(--navy);
+  --visual-rule: var(--redlight);
+}

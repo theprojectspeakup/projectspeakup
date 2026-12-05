@@ -5,6 +5,7 @@
     nav = document.querySelector('#site-nav');
   const navContainer = nav.closest('.nav');
   const dropdown = nav.querySelector('.dropdown');
+  const compactNavigation = matchMedia('(max-width: 77.5rem)');
 
   root.classList.add('js');
 
@@ -57,6 +58,7 @@
 
   function setMenuOpen(open) {
     nav.classList.toggle('open', open);
+    nav.inert = compactNavigation.matches && !open;
     menu.setAttribute('aria-expanded', String(open));
     setIcon(menu, open ? 'close' : 'menu');
     if (!open) dropdown.open = false;
@@ -95,6 +97,7 @@
   });
 
   setMenuOpen(false);
+  compactNavigation.addEventListener?.('change', () => setMenuOpen(false));
   navContainer.closest('.header').classList.add('nav-ready');
   theme.hidden = false;
   menu.hidden = false;
@@ -118,6 +121,7 @@
   }
 
   const veil = document.querySelector('.transition-veil');
+  veil.hidden = false;
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
@@ -222,293 +226,90 @@
     form.hidden = false;
   });
 })();
-/* V3 - Scroll-driven logo assembly */
+/* Scroll-driven assembly of the original logo artwork. */
 (() => {
-  const main = document.querySelector('#main');
-  const hero = main?.querySelector('.hero');
-  const oldArt = hero?.querySelector('.hero-art');
-
-  // Run on the homepage only.
-  if (!main || !hero || !oldArt) return;
-  if (main.querySelector('.logo-story')) return;
+  const stage = document.querySelector('.logo-story-stage');
+  if (!stage) return;
 
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const originals = {
+    light: stage.querySelector('.logo-light'),
+    dark: stage.querySelector('.logo-dark')
+  };
+  const assembly = document.createElement('div');
+  assembly.className = 'logo-assembly';
+  assembly.setAttribute('aria-hidden', 'true');
+  const pieces = {};
+  for (const name of ['bubble', 'speak', 'project', 'complete']) {
+    const image = document.createElement('img');
+    image.className = 'logo-piece ' + name;
+    image.alt = '';
+    image.width = 2000;
+    image.height = 756;
+    pieces[name] = image;
+    assembly.append(image);
+  }
+  stage.append(assembly);
 
-  const style = document.createElement('style');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  };
+  let scaleAtStart = 1;
+  let distance = 1;
+  let frame = 0;
+  let lastProgress = -1;
 
-  style.textContent = `
-    .logo-story {
-      width: min(1360px, calc(100% - 88px));
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
+  function paint() {
+    frame = 0;
+    const progress = reduced.matches ? 1 : clamp(scrollY / distance);
+    if (progress === lastProgress) return;
+    lastProgress = progress;
+    const motion = ease(progress / .78);
+    const word = ease((progress - .16) / .54);
+    const project = ease((progress - .6) / .39);
+    const scale = 1 + (scaleAtStart - 1) * (1 - motion);
+    const shift = -34 * scale * (1 - motion);
+    const finished = progress >= 1;
 
-    .logo-story-stage {
-      grid-column: 2;
-      grid-row: 1;
-      position: sticky;
-      top: calc(var(--story-header, 90px) + 18px);
-      height: min(65vh, 520px);
-      align-self: start;
-      overflow: hidden;
-      isolation: isolate;
-    }
+    stage.toggleAttribute('data-assembling', !finished);
+    assembly.style.transform = 'translateY(-50%) translateX(' + shift + '%) scale(' + scale + ')';
+    pieces.speak.style.clipPath = 'inset(12% ' + (100 - 66 * word) + '% 0 0)';
+    pieces.speak.style.opacity = finished ? 0 : word;
+    pieces.project.style.opacity = finished ? 0 : project;
+    pieces.bubble.style.opacity = finished ? 0 : 1;
+    pieces.complete.style.opacity = finished ? 1 : 0;
+  }
 
-    .logo-story-copy {
-      grid-column: 1;
-      grid-row: 1;
-      min-width: 0;
-    }
+  function measure() {
+    scaleAtStart = Math.max(1, Math.min(2.05, stage.clientHeight / (assembly.clientWidth * .378) * .9));
+    distance = Math.min(310, Math.max(145, stage.clientHeight * .7));
+    lastProgress = -1;
+    schedule();
+  }
 
-    .logo-story-copy .wrap {
-      width: 100%;
-      margin-inline: 0;
-    }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
 
-    .logo-story-copy .hero {
-      display: block;
-      padding-top: 85px;
-      padding-bottom: 65px;
-    }
+  function selectArtwork() {
+    const selected = originals[root.dataset.theme] || originals.light;
+    for (const image of Object.values(pieces)) image.src = selected.src;
+  }
 
-    .logo-story-copy .hero h1 {
-      font-size: clamp(43px, 4.7vw, 76px);
-    }
-
-    .logo-story-copy .section-head {
-      grid-template-columns: 1fr;
-      gap: 15px;
-    }
-
-    .logo-story-copy .stat strong {
-      font-size: clamp(28px, 3vw, 44px);
-    }
-
-    .logo-story-copy .cta {
-      grid-template-columns: 1fr;
-    }
-
-    .logo-story-copy .cta img {
-      display: none;
-    }
-
-    .logo-assembly {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100%;
-      aspect-ratio: 2000 / 756;
-      transform-origin: center;
-      will-change: transform;
-    }
-
-    .logo-piece {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      user-select: none;
-      will-change: transform, opacity, clip-path;
-    }
-
-    .logo-piece.bubble {
-      clip-path: inset(0 0 0 66%);
-    }
-
-    .logo-piece.speak {
-      clip-path: inset(12% 34% 0 0);
-    }
-
-    .logo-piece.project {
-      clip-path: inset(0 34% 88% 0);
-    }
-
-    @media (max-width: 960px) {
-      .logo-story {
-        display: block;
-        width: calc(100% - 36px);
-      }
-
-      .logo-story-stage {
-        top: var(--story-header, 78px);
-        height: clamp(155px, 28vh, 230px);
-        background: var(--bg);
-        z-index: 8;
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .logo-story-copy .hero {
-        padding-top: 35px;
-        padding-bottom: 40px;
-      }
-
-      .logo-story-copy .hero h1 {
-        font-size: clamp(40px, 9vw, 68px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .logo-story-stage {
-        position: relative;
-        top: auto;
-      }
-    }
-  `;
-
-  document.head.append(style);
-
-  const story = document.createElement('div');
-  story.className = 'logo-story';
-
-  const copy = document.createElement('div');
-  copy.className = 'logo-story-copy';
-
-  const stage = document.createElement('div');
-  stage.className = 'logo-story-stage';
+  selectArtwork();
+  measure();
+  paint();
   stage.setAttribute('role', 'img');
   stage.setAttribute('aria-label', 'Project SpeakUp logo');
+  stage.classList.add('is-animated');
 
-  stage.innerHTML = `
-    <div class="logo-assembly" aria-hidden="true">
-      <img class="logo-piece bubble" alt="">
-      <img class="logo-piece speak" alt="">
-      <img class="logo-piece project" alt="">
-      <img class="logo-piece complete" alt="">
-    </div>
-  `;
-
-  const assembly = stage.querySelector('.logo-assembly');
-  const bubble = stage.querySelector('.bubble');
-  const speak = stage.querySelector('.speak');
-  const project = stage.querySelector('.project');
-  const complete = stage.querySelector('.complete');
-
-  function updateLogoTheme() {
-    const file = root.dataset.theme === 'dark'
-      ? 'SpeakUp_Logo_Reversed.png'
-      : 'SpeakUp_Logo_Primary.png';
-
-    stage.querySelectorAll('img').forEach(img => {
-      img.src = 'assets/brand/' + file;
-    });
-  }
-
-  updateLogoTheme();
-
-  // Rearrange the homepage without removing its content.
-  [...main.children].forEach(section => {
-    copy.append(section);
-  });
-
-  story.append(stage, copy);
-  main.append(story);
-  oldArt.remove();
-
-  const themeObserver = new MutationObserver(updateLogoTheme);
-
-  themeObserver.observe(root, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
-
-  const clamp = n => Math.max(0, Math.min(1, n));
-
-  function ease(n) {
-    n = clamp(n);
-    return n * n * (3 - 2 * n);
-  }
-
-  let pending = false;
-
-  function render() {
-    pending = false;
-
-    const header = document.querySelector('.header');
-    const headerHeight = header?.offsetHeight || 78;
-
-    story.style.setProperty(
-      '--story-header',
-      headerHeight + 'px'
-    );
-
-    const bounds = main.getBoundingClientRect();
-
-    const start = scrollY + bounds.top - headerHeight;
-    const end = scrollY + bounds.bottom - innerHeight;
-
-    const progress = reduced.matches
-      ? 1
-      : clamp((scrollY - start) / Math.max(1, end - start));
-
-    const movement = ease((progress - 0.15) / 0.55);
-    const wordReveal = ease((progress - 0.25) / 0.45);
-    const projectReveal = ease((progress - 0.70) / 0.30);
-
-    const initialScale = Math.max(
-      1,
-      Math.min(
-        2.1,
-        stage.clientHeight /
-        (stage.clientWidth * 0.378) * 0.95
-      )
-    );
-
-    const scale = 1 + (initialScale - 1) * (1 - movement);
-
-    const shift = -33 * scale * (1 - movement);
-
-    assembly.style.transform =
-      `translateY(-50%) translateX(${shift}%) scale(${scale})`;
-
-    speak.style.opacity = wordReveal;
-
-    speak.style.clipPath =
-      `inset(12% ${100 - 66 * wordReveal}% 0 0)`;
-
-    speak.style.transform =
-      `translateX(${-12 * (1 - wordReveal)}px)`;
-
-    project.style.opacity = projectReveal;
-
-    project.style.transform =
-      `translateY(${-18 * (1 - projectReveal)}px)`;
-
-    const finished = progress >= 0.999;
-
-    complete.style.opacity = finished ? 1 : 0;
-    bubble.style.opacity = finished ? 0 : 1;
-
-    if (finished) {
-      speak.style.opacity = 0;
-      project.style.opacity = 0;
-      assembly.style.transform =
-        'translateY(-50%) scale(1)';
-    }
-  }
-
-  function scheduleRender() {
-    if (!pending) {
-      pending = true;
-      requestAnimationFrame(render);
-    }
-  }
-
-  addEventListener('scroll', scheduleRender, {
-    passive: true
-  });
-
-  addEventListener('resize', scheduleRender);
-  addEventListener('load', scheduleRender);
-
-  reduced.addEventListener?.('change', scheduleRender);
-
-  scheduleRender();
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', measure);
+  reduced.addEventListener?.('change', schedule);
+  new MutationObserver(selectArtwork).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();
 /* V3 - Interactive core team spotlight */
 (() => {
