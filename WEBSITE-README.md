@@ -1,10 +1,10 @@
-# Project SpeakUp website v2
+# Project SpeakUp website V5
 
 Static multi-page website for GitHub Pages. No build command, backend, or paid service is required.
 
-Upload the contents of this directory to the root of the `theprojectspeakup/projectspeakup` repository (not the containing directory or ZIP). Overwrite the existing `index.html`. Keep the `assets`, `css`, and `js` directory structure. GitHub Pages should publish `main` / root.
+GitHub Pages serves the root of `main` in `theprojectspeakup/projectspeakup`. Preview changes from a review branch before merging.
 
-Pages: home, about, team, programmes, approach, impact, collaborations, gallery, volunteer, partner, contact. Shared styles are in `css/main.css` and interactions in `js/main.js`. Each HTML file has its own copy of the navigation/footer, so update all pages if navigation changes.
+The site has 11 pages. The approved brand tokens are in `css/tokens.css`, the common layout and Home spread are in `css/main.css`, and the other pages load a stylesheet for their subject. Interactions are in `js/main.js`. Each HTML file has its own copy of the navigation and footer, so update all pages when either changes.
 
 The five brand assets are supplied logo files converted from WebP to PNG. Google Fonts are loaded remotely, with system fallbacks. Core team profiles use initials until approved portraits are available. The partnership prospectus is the public copy of the supplied v5 PDF. The contact page of the PDF lists the public email address.
 
