@@ -226,6 +226,81 @@
     form.hidden = false;
   });
 })();
+
+(() => {
+  const thread = document.querySelector('.team-thread');
+  if (!thread) return;
+
+  const path = thread.querySelector('.thread-reveal');
+  const globe = thread.querySelector('.team-thread-globe');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!path || !globe) return;
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  let pathLength = 0;
+  let frame = 0;
+  let previousProgress = -1;
+
+  function reveal(progress) {
+    const dots = Math.floor(pathLength / 8 * progress);
+    if (progress >= 1) {
+      path.style.strokeDasharray = '1 7';
+    } else if (dots === 0) {
+      path.style.strokeDasharray = '0 ' + (pathLength + 1);
+    } else {
+      path.style.strokeDasharray = '1 7 '.repeat(dots) + '0 ' + (pathLength + 1);
+    }
+  }
+
+  function paint() {
+    frame = 0;
+    const rect = thread.getBoundingClientRect();
+    const progress = reduced.matches
+      ? .5
+      : clamp((innerHeight - rect.top) / (innerHeight + rect.height));
+
+    if (progress !== previousProgress) {
+      previousProgress = progress;
+      if (reduced.matches) reveal(1);
+      else reveal(progress);
+
+      const point = path.getPointAtLength(pathLength * progress);
+      const matrix = path.getScreenCTM();
+      if (!matrix) return;
+      const x = matrix.a * point.x + matrix.c * point.y + matrix.e - rect.left - rect.width / 2;
+      const y = matrix.b * point.x + matrix.d * point.y + matrix.f - rect.top - rect.height / 2;
+      globe.style.setProperty('--thread-x', x + 'px');
+      globe.style.setProperty('--thread-y', y + 'px');
+    }
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function measure() {
+    pathLength = path.getTotalLength();
+    previousProgress = -1;
+    schedule();
+  }
+
+  let tracking = false;
+  function syncMotionPreference() {
+    if (reduced.matches && tracking) {
+      removeEventListener('scroll', schedule);
+      removeEventListener('resize', measure);
+      tracking = false;
+    } else if (!reduced.matches && !tracking) {
+      addEventListener('scroll', schedule, { passive: true });
+      addEventListener('resize', measure);
+      tracking = true;
+    }
+    measure();
+  }
+
+  syncMotionPreference();
+  reduced.addEventListener?.('change', syncMotionPreference);
+})();
 /* Scroll-driven assembly of the original logo artwork. */
 (() => {
   const stage = document.querySelector('.logo-story-stage');
