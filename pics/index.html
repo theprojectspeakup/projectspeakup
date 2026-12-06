@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#1B1E4A">
+  <title>Pritika lore | SpeakUp after hours</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pics-paper: #F4F1EA;
+      --pics-ink: #1B1E4A;
+      --pics-red: #D21319;
+      --pics-red-light: #FF4A4F;
+      --pics-deep: #12142F;
+      --pics-stone: #5E5D55;
+      --pics-line: #DDD9CF;
+      --pics-soft: #FBE3E1;
+      --pics-surface: #FFFFFF;
+      --pics-display: "Bricolage Grotesque", "Arial", sans-serif;
+      --pics-body: "Hanken Grotesk", "Arial", sans-serif;
+      --pics-ease: cubic-bezier(.2, .72, .25, 1);
+      --pics-content: 1180px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --pics-paper: #12142F;
+      --pics-ink: #F4F1EA;
+      --pics-red: #FF4A4F;
+      --pics-red-light: #FF4A4F;
+      --pics-deep: #1B1E4A;
+      --pics-stone: #AFAEA2;
+      --pics-line: #5E5D55;
+      --pics-soft: #1B1E4A;
+      --pics-surface: #1B1E4A;
+    }
+
+    html, body { min-height: 100%; margin: 0; overflow-x: clip; }
+    body { background: var(--pics-paper); color: var(--pics-ink); font-family: var(--pics-body); }
+    button { font: inherit; }
+    .pics-page { min-height: 100vh; }
+    .pics-page *, .pics-page *::before, .pics-page *::after { box-sizing: border-box; }
+    .pics-wrap { width: min(var(--pics-content), calc(100% - 48px)); margin-inline: auto; }
+
+    .pics-topline {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--pics-line);
+      font-size: .9rem;
+    }
+    .pics-mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+    .pics-mark::before { content: ""; width: 23px; height: 4px; background: var(--pics-red); }
+    .pics-note { color: var(--pics-stone); }
+    .pics-theme {
+      min-width: 44px; min-height: 44px; padding: 8px 12px;
+      border: 1px solid var(--pics-line); border-radius: 999px;
+      background: transparent; color: var(--pics-ink); cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .pics-theme:hover { background: var(--pics-ink); color: var(--pics-paper); }
+    .pics-theme:active { transform: translateY(1px); }
+    .pics-theme:focus-visible, .pics-receipts:focus-visible { outline: 3px solid var(--pics-red); outline-offset: 3px; }
+
+    .pics-opening { padding: clamp(48px, 9vw, 112px) 0 40px; position: relative; }
+    .pics-opening::after {
+      content: ""; width: 148px; height: 148px; position: absolute; right: 8%; top: 70px;
+      border: 1px dotted var(--pics-red); border-radius: 50%; opacity: .55;
+      pointer-events: none;
+    }
+    .pics-title {
+      max-width: 900px; margin: 0; font: 700 clamp(3.3rem, 9vw, 7.6rem)/.88 var(--pics-display);
+      letter-spacing: -.065em; overflow-wrap: break-word;
+    }
+    .pics-title span { color: var(--pics-red); }
+    .pics-intro { max-width: 480px; margin: 26px 0 0; color: var(--pics-stone); font-size: 1.05rem; line-height: 1.55; }
+    .pics-annotation { position: absolute; right: 7%; bottom: 45px; max-width: 210px; color: var(--pics-stone); font-size: .85rem; transform: rotate(4deg); }
+    .pics-annotation::before { content: "↳ "; color: var(--pics-red); }
+
+    .pics-gallery { padding: 32px 0 84px; }
+    .pics-spread { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(22px, 5vw, 72px); align-items: center; margin: 36px 0 92px; }
+    .pics-spread:nth-child(even) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+    .pics-spread:nth-child(even) .pics-frame { order: 2; }
+    .pics-frame { margin: 0; position: relative; min-width: 0; }
+    .pics-frame--tilt { transform: rotate(-1.4deg); }
+    .pics-frame--tilt-right { transform: rotate(1.2deg); }
+    .pics-sticker {
+      position: absolute; z-index: 3; display: block; width: clamp(76px, 8vw, 108px); height: auto;
+      pointer-events: auto; transform-origin: 50% 70%; animation: pics-sticker-float 6.8s ease-in-out infinite;
+      transition: filter 220ms ease;
+    }
+    .pics-sticker:hover { filter: drop-shadow(0 7px 5px rgb(27 30 74 / .16)); }
+    .pics-sticker--talk { width: clamp(132px, 19vw, 212px); left: 26%; bottom: 0; --sticker-rotation: -8deg; }
+    .pics-sticker--peace { width: clamp(118px, 17vw, 188px); right: 2%; top: 9%; --sticker-rotation: 10deg; animation-delay: -2.3s; }
+    .pics-sticker--sidequest { width: clamp(112px, 16vw, 176px); right: 21%; bottom: -2%; --sticker-rotation: -5deg; animation-delay: -1.4s; }
+    .pics-sticker--candid { width: clamp(90px, 13vw, 142px); left: 8%; bottom: -1%; --sticker-rotation: 8deg; animation: pics-sticker-bounce 8.2s ease-in-out -3.2s infinite; }
+    .pics-sticker-label {
+      position: absolute; z-index: 4; max-width: 185px; padding: 8px 11px;
+      background: var(--pics-red); color: #FFFFFF; font: 700 .82rem/1.1 var(--pics-display);
+      box-shadow: 4px 4px 0 var(--pics-soft); transition: transform 200ms var(--pics-ease);
+    }
+    .pics-sticker-label:hover { transform: translateY(-3px) rotate(0deg) scale(1.04); }
+    .pics-label--bauni { top: 18px; left: 18px; transform: rotate(-5deg); }
+    .pics-label--meme { right: 16px; bottom: 18px; transform: rotate(4deg); background: var(--pics-surface); color: var(--pics-ink); border: 1px solid var(--pics-line); }
+    .pics-label--chottu { right: 20px; top: 18px; transform: rotate(5deg); }
+    .pics-label--evidence { left: 18px; bottom: 18px; transform: rotate(-4deg); background: var(--pics-surface); color: var(--pics-ink); border: 1px solid var(--pics-line); }
+    @keyframes pics-sticker-float {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--sticker-rotation)); }
+      50% { transform: translate3d(0, -7px, 0) rotate(calc(var(--sticker-rotation) + 2deg)); }
+    }
+    @keyframes pics-sticker-bounce {
+      0%, 88%, 100% { transform: translate3d(0, 0, 0) rotate(var(--sticker-rotation)); }
+      92% { transform: translate3d(0, -9px, 0) rotate(calc(var(--sticker-rotation) - 2deg)); }
+      96% { transform: translate3d(0, 1px, 0) rotate(var(--sticker-rotation)); }
+    }
+    @keyframes pics-sticker-hover {
+      to { transform: translate3d(0, -5px, 0) rotate(0) scale(1.06); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pics-sticker:hover { animation-name: pics-sticker-hover; animation-duration: 240ms; animation-delay: 0s; animation-iteration-count: 1; animation-fill-mode: forwards; }
+    }
+    .pics-image-slot {
+      min-height: 320px; aspect-ratio: 4 / 3; display: grid; place-items: center;
+      border: 1px solid var(--pics-line); border-radius: 4px 22px 4px 4px;
+      background: var(--pics-surface); position: relative; overflow: hidden;
+      box-shadow: 9px 9px 0 var(--pics-soft);
+    }
+    .pics-image-slot::before, .pics-image-slot::after { content: ""; position: absolute; pointer-events: none; }
+    .pics-image-slot::before { width: 74px; height: 5px; left: 18px; top: 18px; background: var(--pics-red); }
+    .pics-image-slot::after { inset: 42px 18px 18px; border: 1px dashed var(--pics-line); border-radius: 2px 16px 2px 2px; }
+    .pics-slot-copy { position: relative; z-index: 1; max-width: 250px; padding: 24px; text-align: center; }
+    .pics-slot-copy strong { display: block; font: 700 1.5rem/1.05 var(--pics-display); }
+    .pics-slot-copy span { display: block; margin-top: 10px; color: var(--pics-stone); font-size: .92rem; }
+    .pics-caption { margin: 17px 0 0; font: 600 clamp(1.35rem, 3vw, 2rem)/1.08 var(--pics-display); letter-spacing: -.035em; }
+    .pics-frame figcaption { max-width: 620px; }
+    .pics-aside { padding: 22px 0; border-top: 1px solid var(--pics-line); border-bottom: 1px solid var(--pics-line); }
+    .pics-aside h2 { margin: 0 0 14px; font: 700 clamp(2rem, 4.4vw, 3.5rem)/.95 var(--pics-display); letter-spacing: -.05em; }
+    .pics-aside p { max-width: 440px; margin: 0; color: var(--pics-stone); line-height: 1.6; }
+    .pics-receipts {
+      margin-top: 22px; padding: 12px 16px; border: 1px solid var(--pics-red); border-radius: 999px;
+      background: transparent; color: var(--pics-ink); cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .pics-receipts:hover { background: var(--pics-red); color: #FFFFFF; }
+    .pics-receipts:active { transform: translateY(1px); }
+    .pics-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 360ms var(--pics-ease), opacity 260ms ease; }
+    .pics-reveal[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+    .pics-reveal-inner { overflow: hidden; }
+    .pics-reveal-copy { margin: 14px 0 0; color: var(--pics-red); font-weight: 700; }
+
+    .pics-end { padding: 24px 0 70px; border-top: 1px solid var(--pics-line); color: var(--pics-stone); font-size: .9rem; }
+    .pics-end strong { color: var(--pics-ink); font-family: var(--pics-display); }
+    .pics-video-section { padding: 4px 0 78px; }
+    .pics-video-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 17px; }
+    .pics-video-heading h2 { margin: 0; font: 700 clamp(1.8rem, 4vw, 3rem)/.95 var(--pics-display); letter-spacing: -.05em; }
+    .pics-video-kicker { margin: 0 0 7px; color: var(--pics-red); font: 700 .82rem/1 var(--pics-display); text-transform: uppercase; letter-spacing: .08em; }
+    .pics-video-note { max-width: 260px; margin: 0; color: var(--pics-stone); font-size: .9rem; text-align: right; }
+    .pics-video { display: block; width: 100%; max-height: 520px; border: 1px solid var(--pics-line); border-radius: 4px 22px 4px 4px; background: var(--pics-deep); box-shadow: 9px 9px 0 var(--pics-soft); }
+    @media (max-width: 760px) {
+      .pics-wrap { width: min(var(--pics-content), calc(100% - 36px)); }
+      .pics-topline { min-height: 64px; }
+      .pics-note { display: none; }
+      .pics-opening { padding-top: 60px; padding-bottom: 24px; }
+      .pics-opening::after { width: 72px; height: 72px; right: 10px; top: 34px; }
+      .pics-title { max-width: 600px; font-size: clamp(3.35rem, 17vw, 5.2rem); }
+      .pics-intro { max-width: 340px; font-size: 1rem; }
+      .pics-annotation { position: static; margin: 26px 0 0 auto; }
+      .pics-gallery { padding-top: 8px; }
+      .pics-spread, .pics-spread:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 28px 0 60px; }
+      .pics-spread:nth-child(even) .pics-frame { order: 0; }
+      .pics-image-slot { min-height: 0; }
+      .pics-aside { padding: 20px 0; }
+      .pics-sticker--talk { width: 142px; left: 24%; bottom: 0; }
+      .pics-sticker--peace { width: 118px; right: 2%; top: 18%; }
+      .pics-sticker--sidequest { width: 120px; right: 12%; bottom: 0; }
+      .pics-sticker--candid { width: 92px; left: 4%; bottom: 0; }
+      .pics-sticker-label { max-width: 140px; padding: 7px 9px; font-size: .72rem; }
+      .pics-label--bauni { top: 12px; left: 10px; }
+      .pics-label--meme { right: 8px; bottom: 10px; }
+      .pics-label--chottu { right: 10px; top: 12px; }
+      .pics-label--evidence { left: 10px; bottom: 10px; }
+      .pics-video-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .pics-video-note { text-align: left; }
+      .pics-video-section { padding-bottom: 56px; }
+    }
+    @media (max-width: 360px) {
+      .pics-wrap { width: calc(100% - 28px); }
+      .pics-title { font-size: 3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pics-page">
+    <div class="pics-wrap">
+      <div class="pics-topline">
+        <div class="pics-mark">SpeakUp after hours</div>
+        <span class="pics-note">Pritika lore. Extremely unofficial.</span>
+        <button class="pics-theme" type="button" id="pics-theme" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+      </div>
+
+      <header class="pics-opening">
+        <h1 class="pics-title">Pritika <span>lore.</span></h1>
+        <p class="pics-intro">Highly confidential leadership evidence. Unofficial, affectionate, and absolutely not a meeting.</p>
+        <p class="pics-annotation">Filed under: meme worthy.</p>
+      </header>
+
+      <section class="pics-gallery" aria-label="Pritika leadership lore stickers">
+        <!-- Add new photos only as transparent cutouts in stickers/. Then duplicate an img.pics-sticker below, choose a placement class, and add a short caption. Original photos stay off this page. -->
+        <div class="pics-spread">
+          <figure class="pics-frame pics-frame--tilt">
+            <div class="pics-image-slot pics-sticker-board">
+              <span class="pics-sticker-label pics-label--bauni">certified bauni behaviour</span>
+              <img class="pics-sticker pics-sticker--talk" src="stickers/pritika-speaking.png" alt="Pritika looking to the side mid-sentence." loading="lazy" decoding="async">
+              <img class="pics-sticker pics-sticker--peace" src="stickers/pritika-peace.png" alt="Pritika making a peace sign." loading="lazy" decoding="async">
+              <span class="pics-sticker-label pics-label--meme">objectively meme worthy</span>
+            </div>
+            <figcaption class="pics-caption">What Project Leadership was doing instead of leading.</figcaption>
+          </figure>
+          <aside class="pics-aside">
+            <h2>Leadership, but at what cost?</h2>
+            <p>One confident plan, three side quests, and Pritika somehow in charge of the plot.</p>
+            <button class="pics-receipts" type="button" aria-expanded="false" aria-controls="pics-receipts-reveal">Open case file</button>
+            <div class="pics-reveal" id="pics-receipts-reveal" aria-hidden="true"><div class="pics-reveal-inner"><p class="pics-reveal-copy">Official documentation of Pritika being Pritika. Further evidence: pending.</p></div></div>
+          </aside>
+        </div>
+
+        <div class="pics-spread">
+          <figure class="pics-frame pics-frame--tilt-right">
+            <div class="pics-image-slot pics-sticker-board">
+              <span class="pics-sticker-label pics-label--chottu">chottu but in charge somehow</span>
+              <img class="pics-sticker pics-sticker--sidequest" src="stickers/pritika-sidequest.png" alt="Pritika glancing aside in a candid pose." loading="lazy" decoding="async">
+              <img class="pics-sticker pics-sticker--candid" src="stickers/pritika-candid.png" alt="Pritika leaning into frame with a relaxed expression." loading="lazy" decoding="async">
+              <span class="pics-sticker-label pics-label--evidence">highly confidential</span>
+            </div>
+            <figcaption class="pics-caption">Official documentation of Pritika being Pritika.</figcaption>
+          </figure>
+          <aside class="pics-aside">
+            <h2>Case study: questionable decision-making.</h2>
+            <p>Highly confidential leadership evidence. Plot quality: questionable. Commitment to the bit: elite.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="pics-video-section" aria-labelledby="pics-video-title">
+        <div class="pics-video-heading">
+          <div><p class="pics-video-kicker">Exhibit A</p><h2 id="pics-video-title">The lore has a video department now.</h2></div>
+          <p class="pics-video-note">Press play. Accept no responsibility for the group chat.</p>
+        </div>
+        <video class="pics-video" controls playsinline preload="metadata" aria-label="Pritika leadership lore video">
+          <source src="media/pritika-leadership-lore.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+      </section>
+
+      <footer class="pics-end"><strong>End of evidence.</strong> The committee has no further comment.</footer>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.querySelector("#pics-theme");
+      const receiptsButton = document.querySelector(".pics-receipts");
+      const reveal = document.querySelector("#pics-receipts-reveal");
+
+      themeButton.addEventListener("click", () => {
+        const dark = root.dataset.theme !== "dark";
+        root.dataset.theme = dark ? "dark" : "light";
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        themeButton.textContent = dark ? "Light" : "Dark";
+      });
+
+      receiptsButton.addEventListener("click", () => {
+        const expanded = receiptsButton.getAttribute("aria-expanded") !== "true";
+        receiptsButton.setAttribute("aria-expanded", String(expanded));
+        reveal.setAttribute("aria-hidden", String(!expanded));
+        receiptsButton.textContent = expanded ? "Close case file" : "Open case file";
+      });
+    })();
+  </script>
+</body>
+</html>
